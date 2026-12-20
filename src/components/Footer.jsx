@@ -1,12 +1,13 @@
+import { CHAT_URL, DOCS_URL, STATUS_URL } from "@/lib/siteLinks";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 const NEWSLETTER_URL = import.meta.env.VITE_NEWSLETTER_URL;
 
 const linkGroups = [
-  { title: "Product", headerTo: "/", links: [["Models", "/models"], ["Features", "/features"], ["Showcase", "/showcase"], ["Try Flanora", "/chat"]] },
+  { title: "Product", headerTo: "/", links: [["Models", "/models"], ["Features", "/features"], ["Showcase", "/showcase"], ["Try Flanora", CHAT_URL]] },
   { title: "Research", headerTo: "/research", links: [["Articles", "/research/articles"], ["Resources", "/research/resources"], ["Publications", "/research/publications"], ["Technical Reports", "/research/technical-reports"]] },
-  { title: "Company", headerTo: "/about", links: [["About", "/about"], ["Team", "/team"], ["Status", "/status"]] },
+  { title: "Company", headerTo: "/about", links: [["About", "/about"], ["Team", "/team"], ["Status", STATUS_URL]] },
   { title: "Legal", headerTo: "/policies", links: [["Terms of Use", "/policies/terms-of-use"], ["Privacy Policy", "/policies/privacy-policy"]] },
 ];
 
@@ -153,7 +154,7 @@ function Footer() {
             <p>Turn residential ideas into floor-plan concepts with Flanora AI.</p>
             <div className="flanora-footer-actions">
               <Link className="flanora-footer-secondary-action" to="/models">Explore Models</Link>
-              <Link className="flanora-footer-primary-action" to="/chat">Try Flanora</Link>
+              <Link className="flanora-footer-primary-action" to={CHAT_URL}>Try Flanora</Link>
             </div>
           </div>
           <div className="flanora-footer-brand">
@@ -182,11 +183,8 @@ function Footer() {
             </div>
           ))}
           <div>
-            <h3 
-              className="flanora-footer-header-clickable"
-              onClick={() => handleHeaderClick("/docs")}
-            >
-              Develop
+            <h3 className="flanora-footer-header-clickable">
+              <a href={DOCS_URL}>Develop</a>
             </h3>
             <ul>
               {developLinks.map(({ label, href, type }) => (

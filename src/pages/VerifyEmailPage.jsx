@@ -1,3 +1,4 @@
+import { CHAT_URL } from "@/lib/siteLinks";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { extractErrorMessage, resendVerification, verifyEmail } from "../services/authApiService";
@@ -64,7 +65,7 @@ function VerifyEmailPage() {
           {state === "verified" && (
             <>
               <p className="flanora-auth-message" role="status">{message}</p>
-              <Link className="flanora-auth-submit" to="/chat" style={{ textAlign: "center" }}>
+              <Link className="flanora-auth-submit" to={CHAT_URL} style={{ textAlign: "center" }}>
                 Continue to Flanora →
               </Link>
             </>

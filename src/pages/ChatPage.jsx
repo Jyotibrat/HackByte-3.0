@@ -14,7 +14,6 @@ export default function ChatPage() {
   const {
     conversations,
     activeConversationId,
-    activeConversation,
     messages,
     inputMessage,
     selectedModel,
@@ -81,7 +80,6 @@ export default function ChatPage() {
 
       <ChatMain
         onToggleSidebar={handleToggleSidebar}
-        activeConversation={activeConversation}
         messages={messages}
         isLoading={isLoading}
         messagesEndRef={messagesEndRef}

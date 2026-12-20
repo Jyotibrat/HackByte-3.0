@@ -1,7 +1,7 @@
 'use client';;
 import * as React from 'react';
 import { Checkbox as CheckboxPrimitive } from 'radix-ui';
-import { motion } from 'motion/react';
+import { motion as Motion } from 'motion/react';
 
 import { getStrictContext } from '@/lib/get-strict-context';
 import { useControlledState } from '@/hooks/use-controlled-state';
@@ -37,7 +37,7 @@ function Checkbox({
         value={value}
         asChild
       >
-        <motion.button
+        <Motion.button
           data-slot="checkbox"
           whileTap={{ scale: 0.95 }}
           whileHover={{ scale: 1.05 }}
@@ -53,7 +53,7 @@ function CheckboxIndicator(props) {
 
   return (
     <CheckboxPrimitive.Indicator forceMount asChild>
-      <motion.svg
+      <Motion.svg
         data-slot="checkbox-indicator"
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
@@ -65,7 +65,7 @@ function CheckboxIndicator(props) {
         {...props}
       >
         {isChecked === 'indeterminate' ? (
-          <motion.line
+          <Motion.line
             x1="5"
             y1="12"
             x2="19"
@@ -79,7 +79,7 @@ function CheckboxIndicator(props) {
             }}
           />
         ) : (
-          <motion.path
+          <Motion.path
             strokeLinecap="round"
             strokeLinejoin="round"
             d="M4.5 12.75l6 6 9-13.5"
@@ -102,9 +102,9 @@ function CheckboxIndicator(props) {
             }}
           />
         )}
-      </motion.svg>
+      </Motion.svg>
     </CheckboxPrimitive.Indicator>
   );
 }
 
-export { Checkbox, CheckboxIndicator, useCheckbox };
+export { Checkbox, CheckboxIndicator };

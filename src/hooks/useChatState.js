@@ -4,6 +4,8 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { generateFloorPlan, getModelApiKey } from "../services/chatApiService";
 
+const EMPTY_MESSAGES = [];
+
 export const CHAT_MODELS = [
   { id: "Flanora-v1", label: "Flanora v1", disabled: false },
   { id: "Flanora-v2", label: "Flanora v2", disabled: false },
@@ -33,7 +35,7 @@ export function useChatState() {
 
   // Derive active conversation + its messages
   const activeConversation = conversations.find(c => c.id === activeConversationId) ?? null;
-  const messages = activeConversation?.messages ?? [];
+  const messages = activeConversation?.messages ?? EMPTY_MESSAGES;
 
   // Auto-scroll to latest message
   useEffect(() => {

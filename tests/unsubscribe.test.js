@@ -65,22 +65,20 @@ test("getUnsubscribeUrl: resolves endpoint from footer form env variable", () =>
   assert.equal(getUnsubscribeUrl(""), "");
 });
 
-test("page load simulation: parameter validation makes NO network call", () => {
-  let networkCallCount = 0;
-  const fakeFetch = () => {
-    networkCallCount++;
-    return Promise.resolve(new Response(JSON.stringify({ outcome: "unsubscribed" }), { status: 200 }));
-  };
+test("page load simulation: parameter validation makes NO network call", (t) => {
+  const fetchMock = t.mock.method(globalThis, "fetch", () => {
+    throw new Error("Unexpected fetch during validation");
+  });
 
   // Simulating load with valid params
   const valValid = validateUnsubscribeParams(VALID_EMAIL, VALID_TOKEN);
   assert.equal(valValid.valid, true);
-  assert.equal(networkCallCount, 0, "Initial validation must make zero network calls");
+  assert.equal(fetchMock.mock.callCount(), 0, "Initial validation must make zero network calls");
 
   // Simulating load with invalid params
   const valInvalid = validateUnsubscribeParams("bad-email", "bad-token");
   assert.equal(valInvalid.valid, false);
-  assert.equal(networkCallCount, 0, "Invalid params check must make zero network calls");
+  assert.equal(fetchMock.mock.callCount(), 0, "Invalid params check must make zero network calls");
 });
 
 test("Confirm: sends exactly one POST request with expected URL, headers, and body", async () => {

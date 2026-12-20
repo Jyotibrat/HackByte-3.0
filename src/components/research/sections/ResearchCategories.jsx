@@ -7,6 +7,7 @@
 //   'horizontal-blinds' | 'random-grid' | 'vertical-blinds' (only used when bgSrc is set).
 // To REORDER items: move the entries in the CATEGORIES array.
 
+import { Link } from 'react-router-dom';
 import publicationsImg from '../../../assets/research/Publications_img.png';
 import articlesImg from '../../../assets/research/Articles_img.png';
 import technicalReportsImg from '../../../assets/research/Technical_Reports_img.png';
@@ -24,7 +25,7 @@ const CATEGORIES = [
     description:
       "Formal research outputs detailing generative spatial distribution, constraint satisfaction, and algorithmic floor-plan synthesis.",
     linkLabel: "EXPLORE PUBLICATIONS",
-    href: "#publications",
+    to: "/research/publications",
     imageAlt: "Publications Architectural Diagram",
     imageSrc: publicationsImg,
     bgSrc: publicationsBg,
@@ -39,7 +40,7 @@ const CATEGORIES = [
     description:
       "Accessible perspectives, spatial essays, and design thinking on the emerging dialogue between human architects and generative models.",
     linkLabel: "READ ARTICLES",
-    href: "#articles",
+    to: "/research/articles",
     imageAlt: "Articles Spatial Essay Figure",
     imageSrc: articlesImg,
     bgSrc: articlesBg,
@@ -54,7 +55,7 @@ const CATEGORIES = [
     description:
       "In-depth documentation of internal benchmarks, model iteration experiments, spatial parsing pipelines, and evaluation frameworks.",
     linkLabel: "VIEW REPORTS",
-    href: "#reports",
+    to: "/research/technical-reports",
     imageAlt: "Technical Report Geometry Model",
     imageSrc: technicalReportsImg,
     bgSrc: technicalReportsBg,
@@ -69,7 +70,7 @@ const CATEGORIES = [
     description:
       "Public datasets, geometric token vocabularies, architectural presentation materials, and research tools for the generative community.",
     linkLabel: "EXPLORE RESOURCES",
-    href: "#resources",
+    to: "/research/resources",
     imageAlt: "Open Architectural Resources Visual",
     imageSrc:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuAXbchDKk9T28mg1ARJMdtDcALO9BNT_ts7JS09LfuRgQD8ss-QspsHhpfp63fxHnYFEdsWRKwz49jj0uQdelPT8B-k9T-FK7MuvU3-810rtMbIcYG2GYaTaXLtixeEqm0AmHidKOBaEyltyRk3FKVPVMVy7Ri1tOh1owuBA5qGH6_zZNK6LbRHXY7Isr7o8ttItQDmcEcPvnWBrThlWUFJk861JaF5fcHl-fbr9nrjWGhTQICDuOYv",
@@ -118,9 +119,9 @@ function CategoryArticle({ item }) {
         </h3>
         <p className={`font-['Martel_Sans'] text-base leading-relaxed ${descColor}`}>{item.description}</p>
         <div className="pt-2">
-          <a
+          <Link
             className={`inline-flex items-center gap-2 font-label-caps text-label-caps tracking-widest transition-colors ${linkColor}`}
-            href={item.href}
+            to={item.to}
             style={{
               '--default-color': hasBg ? 'rgba(255,255,255,0.7)' : '#000',
               '--hover-color': hasBg ? '#fff' : '#085ac0',
@@ -138,7 +139,7 @@ function CategoryArticle({ item }) {
               <path d="M7 17L17 7" />
               <path d="M7 7h10v10" />
             </svg>
-          </a>
+          </Link>
         </div>
       </div>
       <div className={imageColClass}>

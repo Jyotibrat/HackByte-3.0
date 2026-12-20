@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import FlanoraV2Section from './FlanoraV2Section';
+import ModelChapterHeader from '../ModelChapterHeader';
 import './FlanoraV2.scss';
 
 const bgImage = "https://images.unsplash.com/photo-1589848315097-ba7b903cc1cc?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D";
@@ -56,6 +57,9 @@ const FlanoraV2Layout = () => {
 
   return (
     <div className="flanora-v2-container blueprint-bg flanora-research-page">
+      <ModelChapterHeader version="v2">
+        Our multi-model system for residential floor plans.
+      </ModelChapterHeader>
       <div
         className={`cont ${isInactive ? 's--inactive' : ''} ${
           activeSection !== null ? 's--el-active' : ''

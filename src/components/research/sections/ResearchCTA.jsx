@@ -1,3 +1,4 @@
+import { CHAT_URL } from "@/lib/siteLinks";
 // src/components/research/sections/ResearchCTA.jsx
 // Section 5: Final high-contrast CTA — "Explore the Work Behind Flanora"
 // To REMOVE: delete this file and its import in ResearchPage.jsx
@@ -28,7 +29,7 @@ const BUTTONS = [
   },
   {
     label: "TRY FLANORA",
-    href: "/chat",
+    href: CHAT_URL,
     style: "ghost", // muted text
   },
 ];
@@ -85,6 +86,7 @@ function ResearchCTA() {
         
       } catch (error) {
         if (active) {
+          console.warn("Could not load citation count", error);
           setMetrics(prev => prev.map(m => 
             m.id === "citations" && m.value === "Loading..." ? { ...m, value: "2" } : m
           ));

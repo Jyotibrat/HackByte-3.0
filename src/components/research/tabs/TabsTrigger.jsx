@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useTabsContext } from "./Tabs";
+import { useTabsContext } from "./TabsContext";
 
 export default function TabsTrigger({ value, children, disabled = false }) {
   const { active, setActive } = useTabsContext();

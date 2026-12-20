@@ -1,3 +1,4 @@
+import { CHAT_URL } from "@/lib/siteLinks";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -91,7 +92,7 @@ function Cinematic() {
             alt="Editorial portrait"
           />
         </div>
-        <Link to="/chat" className="cinematic-cta" ref={ctaRef}>
+        <Link to={CHAT_URL} className="cinematic-cta" ref={ctaRef}>
           Try Flanora Now ↗
         </Link>
       </div>

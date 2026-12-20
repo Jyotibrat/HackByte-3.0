@@ -1,12 +1,5 @@
-import { createContext, useContext, useState } from "react";
-
-const TabsContext = createContext(null);
-
-export function useTabsContext() {
-  const ctx = useContext(TabsContext);
-  if (!ctx) throw new Error("Tabs components must be used inside <Tabs>");
-  return ctx;
-}
+import { useState } from "react";
+import { TabsContext } from "./TabsContext";
 
 export default function Tabs({ defaultValue, children }) {
   const [active, setActive] = useState(defaultValue);

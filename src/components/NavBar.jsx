@@ -1,3 +1,4 @@
+import { CHAT_URL, DOCS_URL } from "@/lib/siteLinks";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext";
@@ -47,7 +48,8 @@ const MENU_CONFIGS = {
         "Model weights and training datasets for Flanora-v1 are publicly available. Explore, fine-tune, and build on our open releases.",
       cta: {
         label: "EXPLORE",
-        to: "/docs",
+        href: DOCS_URL,
+        external: true,
       },
     },
   },
@@ -225,20 +227,16 @@ function Navbar({ variant = "marketing", scrollState }) {
     }, 200);
   }, []);
 
-  const cancelClose = useCallback(() => {
-    clearTimeout(closeTimerRef.current);
-  }, []);
-
   const closeWhenLeaving = (e) => {
     if (!e.currentTarget.contains(e.relatedTarget)) setOpenMenu(null);
   };
 
   // ── Derived state ──────────────────────────────────────────────────────────
-  const lightThemePaths = ["/about", "/features", "/models", "/models/flanora-v2", "/showcase/flanora-v1", "/showcase/flanora-v2", "/team", "/download", "/donate"];
+  const lightThemePaths = ["/about", "/features", "/models", "/models/flanora-v1", "/models/flanora-v2", "/showcase/flanora-v1", "/showcase/flanora-v2", "/team", "/download", "/donate"];
   const isLightTheme = lightThemePaths.includes(pathname) || pathname.startsWith("/research") || pathname.startsWith("/policies");
 
   const allowedScrollProgressPaths = [
-    "/", "/about", "/features", "/models", "/models/flanora-v2",
+    "/", "/about", "/features", "/models", "/models/flanora-v1", "/models/flanora-v2",
     "/research", "/showcase", "/research/publications/survey-paper-2025",
   ];
   const showScrollProgress = allowedScrollProgressPaths.includes(pathname) || pathname.startsWith("/policies");
@@ -332,7 +330,7 @@ function Navbar({ variant = "marketing", scrollState }) {
 
           {/* Actions */}
           <div className="flanora-navbar-actions">
-            <Link className="flanora-cta" to="/chat">Try Flanora ↗</Link>
+            <Link className="flanora-cta" to={CHAT_URL}>Try Flanora ↗</Link>
             {isAuthenticated && (
               <div
                 className="flanora-nav-profile-container"
@@ -362,7 +360,6 @@ function Navbar({ variant = "marketing", scrollState }) {
                       <span className="flanora-profile-email">{user?.email}</span>
                     </div>
                     <div className="flanora-profile-actions">
-                      <Link to="/profile" onClick={() => setOpenMenu(null)}>Profile</Link>
                       <button type="button" onClick={handleLogout}>Log out</button>
                     </div>
                   </div>
@@ -404,10 +401,7 @@ function Navbar({ variant = "marketing", scrollState }) {
             ))}
             <MobileMenuSection label="Models" menuKey="models" onLinkClick={() => setMobileOpen(false)} />
             <MobileMenuSection label="Research" menuKey="research" onLinkClick={() => setMobileOpen(false)} />
-            {isAuthenticated && (
-              <Link to="/profile" onClick={() => setMobileOpen(false)}>My Profile</Link>
-            )}
-            <Link className="flanora-cta" to="/chat" onClick={() => setMobileOpen(false)}>Try Flanora</Link>
+            <Link className="flanora-cta" to={CHAT_URL} onClick={() => setMobileOpen(false)}>Try Flanora</Link>
           </nav>
         )}
       </header>

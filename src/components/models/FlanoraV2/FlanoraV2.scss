@@ -2,13 +2,23 @@
 
 .flanora-v2-container {
   font-family: 'Open Sans', Helvetica, Arial, sans-serif;
-  height: 100vh;
-  width: 100vw;
+  --chapter-gutter: clamp(20px, 5vw, 96px);
+  display: grid;
+  grid-template-rows: auto minmax(500px, 1fr);
+  min-height: 100svh;
+  padding-top: 116px;
+
+  .model-chapter-header { margin-inline: var(--chapter-gutter); }
+
+  @media (max-width: 900px) {
+    padding-top: 100px;
+  }
+
   overflow: hidden;
 }
 
 $vertPad: 80px;
-  $sidePad: 70px;
+
 
   $numOfEls: 5;
   $elMrg: 1%;
@@ -55,7 +65,7 @@ $vertPad: 80px;
     position: relative;
     overflow: hidden;
     height: 100%;
-    padding: $vertPad $sidePad;
+    padding: 0 var(--chapter-gutter) $vertPad;
 
     &__inner {
       position: relative;
@@ -103,7 +113,7 @@ $vertPad: 80px;
 
     &__bg {
       position: relative;
-      width: calc(100vw - #{$sidePad * 2});
+      width: calc(100vw - 2 * var(--chapter-gutter));
       height: 100%;
       transition: transform $moveAT $expandAT;
       will-change: transform;

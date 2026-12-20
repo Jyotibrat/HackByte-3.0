@@ -1,5 +1,6 @@
+import { CHAT_URL } from "@/lib/siteLinks";
 import { useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -10,7 +11,7 @@ const PLANS = [
     small: "01 / CREATE",
     title: "Create With Flanora",
     price: "Free To Explore",
-    link: "/chat",
+    link: CHAT_URL,
     items: [
       "Natural language prompts",
       "Residential floor plans",
@@ -48,7 +49,6 @@ const PLANS = [
 ];
 
 function Engagement() {
-  const navigate = useNavigate();
   const sectionRef = useRef(null);
   const titleRef = useRef(null);
   const plansRef = useRef(null);
@@ -132,13 +132,13 @@ function Engagement() {
             >
               <small>{plan.small}</small>
               <h3>{plan.title}</h3>
-              <button type="button" className="price" onClick={() => navigate(plan.link)}>{plan.price}</button>
+              <Link className="price" to={plan.link}>{plan.price}</Link>
               <ul>
                 {plan.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <a href="/chat" onClick={(e) => { e.preventDefault(); navigate('/chat'); }}>
+              <a className="plan-action" href={CHAT_URL}>
                 <span>Begin project</span>
                 <span>↗</span>
               </a>

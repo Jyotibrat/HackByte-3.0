@@ -9,7 +9,6 @@ export default function ModelViewer({ src, alt }) {
   }, []);
 
   return (
-    // eslint-disable-next-line react/no-unknown-property
     <model-viewer
       class="my-6 overflow-hidden rounded-lg bg-zinc-200 dark:bg-zinc-800 w-full aspect-square"
       alt={alt}

@@ -1,3 +1,4 @@
+import { CHAT_URL } from "@/lib/siteLinks";
 import React from 'react';
 import heroImg from '../../assets/features/features_hero_img.png';
 
@@ -13,7 +14,7 @@ function FeaturesHero() {
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-md" style={{ fontFamily: "'Martel Sans', sans-serif" }}>
             Transform natural-language requirements directly into functional, sophisticated architectural floor plans. The intelligence of structural synthesis, powered by Flanora.
           </p>
-          <a className="inline-flex items-center gap-2 font-label-caps text-label-caps text-ink-text border-b border-ink-text pb-1 hover:text-outline hover:border-outline transition-colors duration-300 group" href="#">
+          <a className="inline-flex items-center gap-2 font-label-caps text-label-caps text-ink-text border-b border-ink-text pb-1 hover:text-outline hover:border-outline transition-colors duration-300 group" href={CHAT_URL}>
             TRY FLANORA
             <svg 
               xmlns="http://www.w3.org/2000/svg" 

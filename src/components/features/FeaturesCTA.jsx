@@ -1,3 +1,4 @@
+import { CHAT_URL } from "@/lib/siteLinks";
 import React from 'react';
 import { Link } from 'react-router-dom';
 import ctaBg from '../../assets/about/about_cta_img.png';
@@ -23,7 +24,7 @@ function FeaturesCTA() {
           <Link to="/models" className="inline-block w-60 text-center border border-[#f8f7f5] text-[#f8f7f5] py-[15px] text-[1rem] transition-all duration-200 hover:bg-[#f8f7f5] hover:text-[#1a1a1a]">
             EXPLORE MODELS
           </Link>
-          <Link to="/chat" className="inline-block w-60 text-center bg-black text-white py-[15px] text-[1rem] border border-black transition-all duration-200 hover:bg-white hover:text-black hover:border-white">
+          <Link to={CHAT_URL} className="inline-block w-60 text-center bg-black text-white py-[15px] text-[1rem] border border-black transition-all duration-200 hover:bg-white hover:text-black hover:border-white">
             TRY FLANORA ↗
           </Link>
         </div>

@@ -18,8 +18,6 @@ export default function ChatMessage({ message }) {
   const bubbleClass =
     "flanora-chat-message-bubble" + (message.isError ? " is-error" : "");
 
-  const avatarLabel = isUser ? "You" : "AI";
-
   return (
     <div className={messageClass}>
       <div

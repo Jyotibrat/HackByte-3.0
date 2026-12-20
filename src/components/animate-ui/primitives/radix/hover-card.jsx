@@ -1,7 +1,7 @@
 'use client';;
 import * as React from 'react';
 import { HoverCard as HoverCardPrimitive } from 'radix-ui';
-import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react';
+import { AnimatePresence, motion as Motion, useMotionValue, useSpring } from 'motion/react';
 
 import { getStrictContext } from '@/lib/get-strict-context';
 import { useControlledState } from '@/hooks/use-controlled-state';
@@ -125,7 +125,7 @@ function HoverCardContent({
       sticky={sticky}
       hideWhenDetached={hideWhenDetached}
     >
-      <motion.div
+      <Motion.div
         key="hover-card-content"
         data-slot="hover-card-content"
         initial={{ opacity: 0, scale: 0.5 }}
@@ -153,4 +153,4 @@ function HoverCardArrow(props) {
   return <HoverCardPrimitive.Arrow data-slot="hover-card-arrow" {...props} />;
 }
 
-export { HoverCard, HoverCardTrigger, HoverCardPortal, HoverCardContent, HoverCardArrow, useHoverCard };
+export { HoverCard, HoverCardTrigger, HoverCardPortal, HoverCardContent, HoverCardArrow };

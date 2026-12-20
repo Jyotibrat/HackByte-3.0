@@ -1,0 +1,27 @@
+.model-chapter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.model-chapter-header h1 {
+  margin: 0;
+  font: 400 clamp(52px, 5.5vw, 96px)/1.06 "Playfair Display", serif;
+  letter-spacing: -.045em;
+}
+
+.model-chapter-header h1 span { font-style: italic; }
+
+.model-chapter-header p {
+  margin: 0;
+  max-width: 340px;
+  text-align: right;
+  font: 400 17px/1.55 "Martel Sans", sans-serif;
+}
+
+@media (max-width: 900px) {
+  .model-chapter-header { flex-direction: column; align-items: start; margin-bottom: 24px; }
+  .model-chapter-header p { text-align: left; font-size: 15px; }
+}

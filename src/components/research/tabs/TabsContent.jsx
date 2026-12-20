@@ -1,4 +1,4 @@
-import { useTabsContext } from "./Tabs";
+import { useTabsContext } from "./TabsContext";
 
 export default function TabsContent({ value, children, className = "" }) {
   const { active } = useTabsContext();

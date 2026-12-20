@@ -3,16 +3,10 @@ import { ArrowUpRight, ShieldCheck, ChevronRight } from "lucide-react";
 import privacyPolicyMarkup from "../content/privacy-policy.html?raw";
 import termsOfUseMarkup from "../content/terms-of-use.html?raw";
 
-const titles = {
-  "terms-of-use": "Terms of Use",
-  "privacy-policy": "Privacy Policy",
-};
-
 import "./ResearchPage.css";
 
 function PoliciesPage() {
   const { policy } = useParams();
-  const title = titles[policy] ?? "Policies";
 
   if (policy === "privacy-policy" || policy === "terms-of-use") {
     const markup = policy === "privacy-policy" ? privacyPolicyMarkup : termsOfUseMarkup;

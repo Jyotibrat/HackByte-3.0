@@ -18,7 +18,6 @@ function SidebarPanelIcon() {
 
 export default function ChatMain({
   onToggleSidebar,
-  activeConversation,
   messages,
   isLoading,
   messagesEndRef,

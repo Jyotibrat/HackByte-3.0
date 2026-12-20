@@ -7,29 +7,25 @@ import ModelsPage from "./pages/ModelsPage";
 import KnowMorePage from "./pages/KnowMorePage";
 import ContributorsPage from "./pages/ContributorsPage";
 import ResultsPage from "./pages/ResultsPage";
-import StableDiffusionPage from "./pages/StableDiffusionPage";
+import FlanoraV1Page from "./pages/FlanoraV1Page";
 import DallEPage from "./pages/DallEPage";
 import FeaturesPage from "./pages/FeaturesPage";
 import AboutPage from "./pages/AboutPage";
 import ResearchPage from "./pages/ResearchPage";
 import PoliciesPage from "./pages/PoliciesPage";
 import ContactPage from "./pages/ContactPage";
-import StatusPage from "./pages/StatusPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import SurveyPaper2025 from "./pages/SurveyPaper2025";
 import ResearchCategoryPage from "./pages/ResearchCategoryPage";
 import ShowcaseFlanoraV1 from "./pages/ShowcaseFlanoraV1";
 import ShowcaseFlanoraV2 from "./pages/ShowcaseFlanoraV2";
-import DocsPage from "./pages/DocsPage";
 import DownloadPage from "./pages/DownloadPage";
 import MarketingLayout from "./components/MarketingLayout";
 import LoadingScreen from "./components/LoadingScreen";
 import PageTransition from "./components/PageTransition";
-import RequireAuth from "./components/RequireAuth";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthProvider";
 import VerifyEmailPage from "./pages/VerifyEmailPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
-import ProfilePage from "./pages/ProfilePage";
 import DonatePage from "./pages/DonatePage";
 import TechnicalReportsPage from "./pages/TechnicalReportsPage";
 import UnsubscribePage from "./pages/UnsubscribePage";
@@ -44,14 +40,13 @@ function AnimatedRoutes() {
           <Route path="/features" element={<FeaturesPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/models" element={<ModelsPage />} />
-          <Route path="/models/flanora-v1" element={<StableDiffusionPage />} />
+          <Route path="/models/flanora-v1" element={<FlanoraV1Page />} />
           <Route path="/models/flanora-v2" element={<DallEPage />} />
           <Route path="/team" element={<ContributorsPage />} />
           <Route path="/showcase" element={<ResultsPage />} />
           <Route path="/showcase/flanora-v1" element={<ShowcaseFlanoraV1 />} />
           <Route path="/showcase/flanora-v2" element={<ShowcaseFlanoraV2 />} />
           <Route path="/research" element={<ResearchPage />} />
-          <Route path="/docs" element={<DocsPage />} />
           <Route path="/download" element={<DownloadPage />} />
           <Route path="/research/publications" element={<ResearchCategoryPage />} />
           <Route path="/research/articles" element={<ResearchCategoryPage />} />
@@ -62,7 +57,6 @@ function AnimatedRoutes() {
           <Route path="/policies" element={<PoliciesPage />} />
           <Route path="/policies/:policy" element={<PoliciesPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/status" element={<StatusPage />} />
           <Route path="/donate" element={<DonatePage />} />
           <Route path="/unsubscribe" element={<UnsubscribePage />} />
         </Route>
@@ -72,14 +66,6 @@ function AnimatedRoutes() {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
 
         <Route path="/research/publications/survey-paper-2025" element={<SurveyPaper2025 />} />
-        <Route
-          path="/profile"
-          element={
-            <RequireAuth>
-              <ProfilePage />
-            </RequireAuth>
-          }
-        />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </PageTransition>
