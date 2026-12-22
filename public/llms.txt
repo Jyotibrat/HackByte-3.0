@@ -1,0 +1,27 @@
+# Flanora AI
+
+> Flanora AI explores how generative AI can turn text descriptions into residential floor plans.
+
+The website uses JavaScript to render its pages. For the full text of the 2025 survey, use the direct PDF link below.
+
+## Models
+
+- [Model overview](https://flanora-ai.becore.space/models): Compare the Flanora models.
+- [Flanora-v1](https://flanora-ai.becore.space/models/flanora-v1): The first text-to-image model for residential floor plans.
+- [Flanora-v2](https://flanora-ai.becore.space/models/flanora-v2): A system that combines multiple image models for residential floor planning.
+- [Showcase](https://flanora-ai.becore.space/showcase): Browse example floor plans.
+
+## Research
+
+- [Research overview](https://flanora-ai.becore.space/research): Explore Flanora's research on floor planning.
+- [A State-of-Art Survey on Generative AI Techniques for Floor Planning (PDF)](https://flanora-ai.becore.space/research/publications/survey-paper-2025.pdf): Full paper.
+- [2025 survey summary](https://flanora-ai.becore.space/research/publications/survey-paper-2025): Findings, figures and citation details.
+- [Articles](https://flanora-ai.becore.space/research/articles): Writing about AI floor planning.
+- [Technical reports](https://flanora-ai.becore.space/research/technical-reports): Project reports.
+
+## Optional
+
+- [About Flanora AI](https://flanora-ai.becore.space/about)
+- [Team](https://flanora-ai.becore.space/team)
+- [Contact](https://flanora-ai.becore.space/contact)
+- [Site map](https://flanora-ai.becore.space/sitemap.xml)

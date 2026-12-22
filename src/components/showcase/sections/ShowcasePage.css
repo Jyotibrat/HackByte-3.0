@@ -1,150 +1,134 @@
-/* ─────────────────────────────────────────────────────────────────────────────
-   ShowcasePage.css  –  Scroll-driven 3D Cube Gallery
-   Matches the Codrops / Webflow tutorial mechanic:
-     • Tall section pins a sticky 100vh panel
-     • Background images crossfade (stacked, absolute)
-     • A 3D CSS cube travels horizontally & rotates via GSAP ScrollTrigger
-   ───────────────────────────────────────────────────────────────────────────── */
-
-/* ── Scroll section ─────────────────────────────────────────────────────────── */
-.cube-scroll-section {
-  position: relative;
-  width: 100%;
-  /* height is driven by JS (count * 100vh) via pinSpacing; no fixed height needed */
+.showcase-panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(96px, 13svh, 135px) clamp(20px, 5vw, 96px) 20px;
+  min-height: 100svh;
+  gap: 20px;
+  font-size: 14px;
 }
-
-/* ── Sticky panel ───────────────────────────────────────────────────────────── */
-.cube-sticky {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  /* GSAP will pin this element */
-}
-
-/* ── Background layers ──────────────────────────────────────────────────────── */
-.cube-bg-stack {
-  position: absolute;
-  inset: 0;
-}
-
-.cube-bg-layer {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 0; /* GSAP controls opacity */
-  will-change: opacity;
-}
-
-.cube-bg-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to right,
-    rgba(0, 0, 0, 0.65) 0%,
-    rgba(0, 0, 0, 0.25) 60%,
-    rgba(0, 0, 0, 0.05) 100%
-  );
-  z-index: 10;
-  pointer-events: none;
-}
-
-/* ── Global Odometer Title ─────────────────────────────────────────────────────── */
-.cube-global-title {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
+.showcase-panel header, .showcase-controls, .showcase-controls div,
+.showcase-panel a, .showcase-track button {
   display: flex;
   align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  font-family: 'Josefin Sans', sans-serif;
-  font-size: clamp(2.5rem, 7vw, 7rem);
-  font-weight: 700;
-  line-height: 1;
-  color: #ffffff;
+  justify-content: space-between;
+}
+.showcase-panel :is(h1,h2) {
+  margin: 0;
+  font: 400 clamp(46px, min(5.5vw, 9svh), 96px)/1.08 "Playfair Display", serif;
+  letter-spacing: -.045em;
+}
+.showcase-panel h2 { font-size: clamp(40px, 4.6vw, 84px); }
+.showcase-panel a {
+  width: fit-content;
+  gap: 8px;
+  color: inherit;
+  min-height: 44px;
+  text-decoration: none;
+}
+.showcase-panel a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.showcase-track svg { width: 19px; height: 19px; stroke-width: 1.5; }
+.showcase-stage {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  align-items: center;
+  border: 1px solid var(--hairline-border);
+  background-image: linear-gradient(#1a1a1a08 1px, transparent 1px), linear-gradient(90deg,#1a1a1a08 1px,transparent 1px);
+  background-size: 36px 36px;
+  overflow: clip;
+}
+.showcase-copy { padding: 32px 0 32px 4vw; }
+.showcase-copy p {
+  margin: 0 0 20px;
+  font: 12px/1.5 monospace;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
+  letter-spacing: .13em;
 }
-
-.cube-title-static {
-  margin-right: 0.1em;
+.showcase-copy a { margin-top: 16px; }
+.showcase-track button {
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
 }
-
-.cube-title-odometer {
-  height: 1em;
-  overflow: hidden;
-  display: inline-flex;
-  flex-direction: column;
+.showcase-track .showcase-view {
+  --side: min(39vw, 50svh);
+  position: relative;
+  height: 100%;
+  padding: 26px 0;
+  perspective: 1600px;
+  cursor: zoom-in;
 }
-
-.cube-title-track {
-  display: flex;
-  flex-direction: column;
-  will-change: transform;
+.showcase-view svg { position: absolute; right: 20px; bottom: 20px; }
+.showcase-cube {
+  width: var(--side);
+  height: var(--side);
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .72s cubic-bezier(.22,.7,.25,1);
 }
-
-.cube-title-track div {
-  height: 1em;
-  line-height: 1;
-}
-
-/* ── 3D Scene ────────────────────────────────────────────────────────────────── */
-.cube-scene {
+.showcase-cube img {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 160px;
-  height: 160px;
-  z-index: 25;
-  perspective: 900px;
-  perspective-origin: 50% 50%;
-  pointer-events: none;
-  will-change: transform;
-}
-
-/* ── Cube object — GSAP moves this element horizontally & rotates it ─────────── */
-.cube-object {
-  position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;
-  /* initial x/y set via GSAP */
-  will-change: transform;
+  object-fit: contain;
+  background: white;
+  border: 1px solid var(--hairline-border);
+  backface-visibility: hidden;
+}
+.showcase-controls button, .showcase-preview button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font: 13px monospace;
+}
+.showcase-controls > button, .showcase-preview button { border: 1px solid var(--hairline-border); }
+.showcase-controls button:disabled { opacity: .35; cursor: default; }
+.showcase-controls button[aria-pressed=true], .showcase-track button:not(.showcase-view):enabled:hover {
+  background: var(--charcoal);
+  color: var(--paper-bg);
+}
+.showcase-track :is(a,button):focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
+.showcase-preview { margin: auto; padding: 0; border: none; background: white; }
+.showcase-preview::backdrop { background: #141411ac; }
+.showcase-preview img { width: min(94vw, 90svh); max-height: calc(94svh - 52px); object-fit: contain; }
+.showcase-preview button { margin: 4px 4px 4px auto; }
+html:has(.showcase-preview[open]) { overflow: hidden; }
+
+@media (min-width: 801px) and (min-height: 670px) and (prefers-reduced-motion: no-preference) {
+  .showcase-track { height: 350svh; }
+  .showcase-panel { position: sticky; top: 0; }
+}
+@media (max-width: 800px) {
+  .showcase-panel { gap: 14px; font-size: 13px; }
+  .showcase-panel h1 { font-size: clamp(32px, 9vw, 54px); }
+  .showcase-stage { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .showcase-track .showcase-view { grid-row: 1; --side: min(74vw, 44svh); }
+  .showcase-copy { text-align: center; padding: 8px 0 16px; }
+  .showcase-copy p { margin-bottom: 8px; }
+  .showcase-copy a { margin: 4px auto 0; }
+  .showcase-controls button { width: min(10.5vw, 44px); height: min(10.5vw, 44px); }
+  .showcase-view svg { right: 8px; bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-cube { transition: none; }
 }
 
-/* ── Individual faces ────────────────────────────────────────────────────────── */
-.cube-face {
-  position: absolute;
-  width: 160px;
-  height: 160px;
-  background-size: cover;
-  background-position: center;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4);
-  backface-visibility: visible;
-  overflow: hidden;
-  pointer-events: auto;
+.showcase-panel header span { display: none; }
+@media (min-width: 901px) {
+  .showcase-panel header a { display: none; }
 }
-
-/* ── Responsive tweaks ───────────────────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .cube-object {
-    width: 160px;
-    height: 160px;
+@media (min-width: 901px) and (min-height: 670px) and (prefers-reduced-motion: no-preference) {
+  .showcase-panel header span { display: block; }
+}
+@media (max-width: 900px) {
+  .flanora-navbar-light:not(.is-scrolled):has(~ main .showcase-track) {
+    background: rgba(248, 247, 245, .94);
+    border-color: rgba(26, 26, 26, .15);
   }
-  .cube-face {
-    width: 160px;
-    height: 160px;
+  .flanora-navbar-light:not(.is-scrolled):has(~ main .showcase-track) .flanora-mobile-toggle span {
+    background: #1a1a1a;
   }
-  /* Override face transforms for smaller cube on mobile */
-  .cube-face:nth-child(1) { transform: rotateY(0deg)    translateZ(80px) !important; }
-  .cube-face:nth-child(2) { transform: rotateY(90deg)   translateZ(80px) !important; }
-  .cube-face:nth-child(3) { transform: rotateY(180deg)  translateZ(80px) !important; }
-  .cube-face:nth-child(4) { transform: rotateY(-90deg)  translateZ(80px) !important; }
-  .cube-face:nth-child(5) { transform: rotateX(-90deg)  translateZ(80px) !important; }
-  .cube-face:nth-child(6) { transform: rotateX(90deg)   translateZ(80px) !important; }
 }

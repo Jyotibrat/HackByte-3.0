@@ -1,7 +1,8 @@
+import ChapterNavigation from "../components/models/ChapterNavigation";
 import ModelChapterHeader from "../components/models/ModelChapterHeader";
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Plus, X } from "lucide-react";
 import gsap from "gsap";
 import useLenis from "../components/landing/useLenis";
 import { CHAT_URL, DOCS_URL } from "@/lib/siteLinks";
@@ -87,20 +88,6 @@ const chapters = [
 ];
 
 const evaluationIndex = chapters.findIndex(chapter => chapter.id === "evaluation");
-
-function ChapterNavigation({ index, onStep }) {
-  const next = chapters[index + 1];
-  return (
-    <nav className="v1-row v1-chapter-nav" aria-label="Chapter navigation">
-      <Link to={index ? "#" + chapters[index - 1].id : "#"} onClick={event => onStep(event, index - 1)}>
-        <ArrowLeft /> {index ? "Previous" : "All chapters"}
-      </Link>
-      <Link to={next ? "#" + next.id : "#"} onClick={event => onStep(event, index + 1)}>
-        {next ? "Next chapter" : "All chapters"} <ArrowRight />
-      </Link>
-    </nav>
-  );
-}
 
 function Chapter({ index, exiting, parked, warmViewer, sliding, pendingSlide }) {
   const chapter = chapters[index];
@@ -219,7 +206,11 @@ export default function FlanoraV1Page() {
                 sliding={Boolean(slide)} pendingSlide={pendingSlide} />
             ))}
           </div>
-          <ChapterNavigation index={index} onStep={onStep} />
+          <ChapterNavigation
+            previous={chapters[index - 1]?.id}
+            next={chapters[index + 1]?.id}
+            onStep={(event, direction) => onStep(event, index + direction)}
+          />
         </div>
       ) : <>
         <ModelChapterHeader version="v1">

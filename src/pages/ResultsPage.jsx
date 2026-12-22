@@ -1,94 +1,27 @@
-import React, { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useEffect } from "react";
 import ShowcaseCubeGallery from "../components/showcase/sections/ShowcaseCubeGallery";
+import v1First from "../assets/showcase/flanora-v1/test_0000.png";
+import v1Second from "../assets/showcase/flanora-v1/test_0001.png";
+import v1Third from "../assets/showcase/flanora-v1/test_0002.png";
+import v2First from "../assets/showcase/flanora-v2/test_0003.png";
+import v2Second from "../assets/showcase/flanora-v2/test_0004.png";
+import v2Third from "../assets/showcase/flanora-v2/test_0005.png";
 
-// Import local assets
-import bgImg1 from "../assets/showcase/bg_img_1.png";
-import bgImg2 from "../assets/showcase/bg_img_2.png";
-import bgImg3 from "../assets/showcase/bg_img_3.png";
-import bgImg4 from "../assets/showcase/bg_img_4.png";
-import bgImg5 from "../assets/showcase/bg_img_5.png";
-import bgImg6 from "../assets/showcase/bg_img_6.png";
-
-// Sample results data updated with new assets
-const resultsData = [
-  {
-    id: 1,
-    title: "Flanora v1",
-    model: "Flanora v1",
-    imageUrl: bgImg1,
-    date: "2023-10-15",
-  },
-  {
-    id: 2,
-    title: "Flanora v2",
-    model: "Flanora v2",
-    imageUrl: bgImg2,
-    date: "2023-09-28",
-  },
-  {
-    id: 3,
-    title: "Flanora v1",
-    model: "Flanora v1",
-    imageUrl: bgImg3,
-    date: "2023-11-05",
-  },
-  {
-    id: 4,
-    title: "Flanora v2",
-    model: "Flanora v2",
-    imageUrl: bgImg4,
-    date: "2023-10-02",
-  },
-  {
-    id: 5,
-    title: "Flanora v1",
-    model: "Flanora v1",
-    imageUrl: bgImg5,
-    date: "2023-08-17",
-  },
-  {
-    id: 6,
-    title: "Flanora v2",
-    model: "Flanora v2",
-    imageUrl: bgImg6,
-    date: "2023-11-12",
-  },
+const plans = [
+  { version: "v1", image: v1First },
+  { version: "v2", image: v2First },
+  { version: "v1", image: v1Second },
+  { version: "v2", image: v2Second },
+  { version: "v1", image: v1Third },
+  { version: "v2", image: v2Third },
 ];
 
-function ResultsPage() {
-  const location = useLocation();
-  const path = location.pathname;
-
-  let defaultFilter = "All";
-  if (path === "/showcase/flanora-v1") defaultFilter = "Flanora v1";
-  else if (path === "/showcase/flanora-v2") defaultFilter = "Flanora v2";
-
-  const [filterModel, setFilterModel] = useState(defaultFilter);
-
-  // Sync state if URL changes while component is mounted
+export default function ResultsPage() {
   useEffect(() => {
-    if (path === "/showcase/flanora-v1") setFilterModel("Flanora v1");
-    else if (path === "/showcase/flanora-v2") setFilterModel("Flanora v2");
-    else if (path === "/showcase") setFilterModel("All");
-  }, [path]);
-
-  useEffect(() => {
+    const previous = document.title;
     document.title = "Flanora AI | Showcase";
+    return () => { document.title = previous; };
   }, []);
 
-  // Filter results based on selected model
-  const filteredResults =
-    filterModel === "All"
-      ? resultsData
-      : resultsData.filter((result) => result.model === filterModel);
-
-  return (
-    <div style={{ background: '#0d0d0d' }}>
-      {/* 3D GSAP Scroll Gallery Section */}
-      <ShowcaseCubeGallery results={filteredResults} />
-    </div>
-  );
+  return <ShowcaseCubeGallery plans={plans} />;
 }
-
-export default ResultsPage;

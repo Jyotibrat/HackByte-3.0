@@ -76,7 +76,7 @@
 .v1-label, .v1-viewer figcaption { font: 500 12px/1.4 "Geist Variable", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 .v1-cover .v1-label { border-bottom: 1px solid; padding-bottom: 6px; }
 .v1-end { margin-top: 26px; }
-.v1-page :is(.v1-end, .v1-links, .v1-chapter-nav) a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.v1-page :is(.v1-end, .v1-links) a:hover { text-decoration: underline; text-underline-offset: 5px; }
 /* Every chapter occupies the same grid cell. Only the document scrolls. */
 .v1-reader {
   --spread-height: max(460px, calc(100svh - var(--reader-top) - var(--nav-height) - var(--nav-bottom)));
@@ -96,12 +96,6 @@
 .v1-copy { padding: clamp(20px, min(3.2vw, 4svh), 62px); align-self: center; }
 .v1-copy h1 { margin: clamp(16px, 3svh, 40px) 0 20px; font-size: clamp(38px, min(4.5vw, 6.8svh), 84px); outline: none; }
 .v1-copy p { font-size: clamp(15px, min(1.15vw, 2.1svh), 20px); line-height: 1.7; color: #444748; margin-bottom: 14px; }
-.v1-chapter-nav {
-  height: var(--nav-height);
-  padding-inline: clamp(18px, 3vw, 52px);
-  border-top: 1px solid var(--hairline-border);
-}
-.v1-chapter-nav a { min-height: 44px; }
 .v1-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 32px; }
 .v1-plan {
   position: relative;
@@ -159,7 +153,7 @@
   .v1-copy { padding: 22px 18px 32px; }
   .v1-copy h1 { margin: 26px 0 20px; }
   .v1-viewer figcaption { font-size: 10px; }
-  .v1-chapter-nav a, .v1-end a { font-size: 12px; gap: 4px; }
+  .v1-end a { font-size: 12px; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .v1-page *, .v1-page *::after { transition: none; }

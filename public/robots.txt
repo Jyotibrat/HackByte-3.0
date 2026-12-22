@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /unsubscribe
+
+Sitemap: https://flanora-ai.becore.space/sitemap.xml

@@ -20,9 +20,7 @@ const FlanoraV2Section = ({
               <img src={frontImage} alt="front" />
             </div>
           </div>
-          <div className="el__preview-cont">
-            <h2 className="el__heading">{title}</h2>
-          </div>
+          <h2 className="sr-only">{title}</h2>
           <div className="el__content">
             <div className="el__text">{content}</div>
             <div

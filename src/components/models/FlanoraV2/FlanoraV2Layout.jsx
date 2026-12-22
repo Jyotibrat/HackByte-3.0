@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import ChapterNavigation from "../ChapterNavigation";
+import { useLocation, useNavigate } from 'react-router-dom';
 import FlanoraV2Section from './FlanoraV2Section';
 import ModelChapterHeader from '../ModelChapterHeader';
 import './FlanoraV2.scss';
@@ -17,23 +18,10 @@ const sectionsData = [
 
 const FlanoraV2Layout = () => {
   const [isInactive, setIsInactive] = useState(true);
-  const [activeSection, setActiveSection] = useState(null);
-  
-  const location = useLocation();
+  const { hash } = useLocation();
   const navigate = useNavigate();
-
-  // Handle URL hash mapping to active section on mount and hash change
-  useEffect(() => {
-    const currentHash = location.hash.replace('#', '');
-    if (currentHash) {
-      const section = sectionsData.find((s) => s.hash === currentHash);
-      if (section) {
-        setActiveSection(section.id);
-      }
-    } else {
-      setActiveSection(null);
-    }
-  }, [location.hash]);
+  const index = sectionsData.findIndex(section => hash === "#" + section.hash);
+  const activeSection = sectionsData[index]?.id ?? null;
 
   // Initial animation
   useEffect(() => {
@@ -80,6 +68,13 @@ const FlanoraV2Layout = () => {
             />
           ))}
         </div>
+        {activeSection !== null && (
+          <ChapterNavigation
+            previous={sectionsData[index - 1]?.hash}
+            next={sectionsData[index + 1]?.hash}
+            replace
+          />
+        )}
       </div>
     </div>
   );

@@ -9,6 +9,7 @@
   padding-top: 116px;
 
   .model-chapter-header { margin-inline: var(--chapter-gutter); }
+  .model-chapter-nav { z-index: 2; }
 
   @media (max-width: 900px) {
     padding-top: 100px;
@@ -196,36 +197,6 @@ $vertPad: 80px;
       }
     }
     
-    &__preview-cont {
-      z-index: 2;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      transition: all 0.3s $fullInitAT - 0.2s;
-      
-      @include contInactive {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      
-      @include contElActive {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: all 0.5s;
-      }
-    }
-    
-    &__heading {
-      color: #1a1a1a;
-      text-transform: uppercase;
-      font-size: 18px;
-    }
-    
     &__content {
       z-index: -1;
       position: absolute;
@@ -310,6 +281,7 @@ $vertPad: 80px;
     }
     
     &__index {
+      pointer-events: none;
       overflow: hidden;
       position: absolute;
       left: 0;
