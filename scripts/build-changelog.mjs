@@ -2,7 +2,24 @@ import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { argv, env } from 'node:process'
 import { writeFile } from 'node:fs/promises'
-import { approved, parseEntry } from './changelog.mjs'
+import { load, JSON_SCHEMA } from 'js-yaml'
+
+// The archive owns editorial rules. Only import fields the website can render.
+function summaryForPage(file, markdown) {
+  const header = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(markdown)
+  assert(header, 'Missing front matter in ' + file)
+  const { id, date, title, category, summary, art, link, action } = load(header[1], { schema: JSON_SCHEMA })
+  assert([id, date, title, category, summary].every(value => typeof value === 'string' && value.trim()),
+    'Missing display field in ' + file)
+  assert(Number.isFinite(Date.parse(date)), 'Invalid display date in ' + file)
+  assert(art === undefined || ['gallery', 'plan'].includes(art), 'Unsupported illustration in ' + file)
+  if (link !== undefined || action !== undefined) {
+    assert(typeof action === 'string' && action.trim() && typeof link === 'string' &&
+      !/[\s\\]/.test(link) && (/^\/(?!\/)/.test(link) || (/^https:\/\/[^/]/.test(link) && URL.canParse(link))),
+    'Invalid display link in ' + file)
+  }
+  return { id, date, title, category, summary, ...(art && { art }), ...(link && { link, action }) }
+}
 
 export async function fetchFeed(request = fetch) {
   const repo = 'Jyotibrat/HackByte-3.0'
@@ -26,15 +43,12 @@ export async function fetchFeed(request = fetch) {
   const read = file => get('/contents/' + file + '?ref=' + sha, true)
   const index = JSON.parse(await read('index.json'))
   assert(Array.isArray(index.entries), 'Invalid changelog index')
-  const tree = await get('/git/trees/' + sha + '?recursive=1')
-  assert(!tree.truncated, 'Incomplete changelog tree')
-  const files = new Set(tree.tree.filter(item => item.type === 'blob').map(item => item.path))
-  const records = new Map()
+  const entries = []
   for (const file of index.entries) {
-    assert(/^entries\/\d{4}\/[a-z0-9-]+\.md$/.test(file) && files.has(file), 'Invalid entry path ' + file)
-    records.set(file, parseEntry(file, await read(file), files))
+    assert(typeof file === 'string' && /^entries\/\d{4}\/[a-z0-9-]+\.md$/.test(file), 'Invalid entry path ' + file)
+    entries.push(summaryForPage(file, await read(file)))
   }
-  return approved(index, records)
+  return entries
 }
 
 if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href && env.CHANGELOG_SOURCE === 'github') {
