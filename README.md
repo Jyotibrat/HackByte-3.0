@@ -4,14 +4,13 @@ This worktree holds the hand-written changelog for [Flanora AI](https://flanora-
 
 ## Publication queue
 
-[index.json](index.json) lists approved entries in display order, newest first. Only the [Flanora-v1 research release](entries/2026/2026-12-24-flanora-v1-release.md) has a verified publication date. The remaining entries are drafts based on website commits. Confirm their public dates before adding them to the index.
+[index.json](index.json) lists approved entries newest first. The Flanora-v1 release and [survey page update](entries/2026/2026-12-21-survey-paper.md) are indexed. The survey entry uses the [website commit date](https://github.com/Jyotibrat/HackByte-3.0/commit/a2d8386). Confirm the public dates of the remaining drafts before indexing them.
 
 | Draft | Source commit |
 | --- | --- |
 | [Six floor plans, one rotating gallery](entries/2026/2026-12-22-showcase-gallery.md) | [5198519](https://github.com/Jyotibrat/HackByte-3.0/commit/5198519) |
 | [Move between Flanora-v2 chapters](entries/2026/2026-12-22-v2-navigation.md) | [5198519](https://github.com/Jyotibrat/HackByte-3.0/commit/5198519) |
 | [A closer look at Flanora-v1](entries/2026/2026-12-21-v1-evaluation.md) | [a2d8386](https://github.com/Jyotibrat/HackByte-3.0/commit/a2d8386) |
-| [Inside the 2025 floor planning survey](entries/2026/2026-12-21-survey-paper.md) | [a2d8386](https://github.com/Jyotibrat/HackByte-3.0/commit/a2d8386) |
 | [Clearer newsletter feedback](entries/2026/2026-10-21-newsletter-feedback.md) | [e234fac](https://github.com/Jyotibrat/HackByte-3.0/commit/e234fac) |
 
 ## Write an entry
