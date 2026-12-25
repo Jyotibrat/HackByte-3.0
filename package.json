@@ -1,0 +1,16 @@
+{
+  "name": "flanora-changelog",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "validate": "node scripts/check-changelog.mjs",
+    "test": "node --test tests/changelog.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "js-yaml": "4.3.1"
+  },
+  "type": "module"
+}
