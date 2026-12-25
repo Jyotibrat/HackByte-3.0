@@ -1,0 +1,28 @@
+name: Redeploy main website
+on:
+  workflow_run:
+    workflows: [Validate changelog]
+    branches: [changelog]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  deploy:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.path == '.github/workflows/validate-changelog.yml'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Request production build of main
+        env:
+          HOOK: ${{ secrets.VERCEL_MAIN_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::Configure VERCEL_MAIN_DEPLOY_HOOK for main"
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 60 --request POST --output /dev/null "$HOOK"

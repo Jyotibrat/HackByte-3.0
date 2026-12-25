@@ -1,47 +1,12 @@
 [
   {
-    "id": "showcase-gallery",
-    "date": "2026-12-22",
-    "category": "Product",
-    "title": "Six floor plans, one rotating gallery",
-    "summary": "Browse six residential layouts in Showcase. Scroll to turn the cube or select a numbered plan, then open the image for a closer look.",
-    "link": "/showcase",
-    "action": "Explore Showcase",
-    "art": "gallery"
-  },
-  {
-    "id": "v2-navigation",
-    "date": "2026-12-22",
+    "id": "flanora-v1-release",
+    "date": "2026-12-24",
     "category": "Models",
-    "title": "Move between Flanora-v2 chapters",
-    "summary": "Use Previous and Next chapter to move through all five sections without returning to the overview. Each chapter has its own shareable link.",
-    "link": "/models/flanora-v2#introduction",
-    "action": "Start the first chapter"
-  },
-  {
-    "id": "v1-evaluation",
-    "date": "2026-12-21",
-    "category": "Models",
-    "title": "A closer look at Flanora-v1",
-    "summary": "Follow a floor plan from the initial brief to evaluation. The evaluation chapter includes an interactive 3D layout you can rotate and inspect.",
-    "link": "/models/flanora-v1#evaluation",
-    "action": "View the 3D layout",
-    "art": "plan"
-  },
-  {
-    "id": "survey-paper",
-    "date": "2026-12-21",
-    "category": "Research",
-    "title": "Inside the 2025 floor planning survey",
-    "summary": "The publication page now explains how the authors selected studies and compares the techniques they reviewed. Read the findings, copy the citation or download the paper.",
-    "link": "/research/publications/survey-paper-2025",
-    "action": "Read the survey"
-  },
-  {
-    "id": "newsletter-feedback",
-    "date": "2026-10-21",
-    "category": "Fixes",
-    "title": "Clearer newsletter feedback",
-    "summary": "The footer now explains when a subscription request fails and what to do next. Confirmation messages keep subscription status private."
+    "title": "Flanora-v1 research release",
+    "version": "1.0.0",
+    "summary": "The first Flanora research release brings together the training notebook, generated floor plans and results from 67 held-out examples spanning studios through five-bedroom homes.",
+    "link": "https://github.com/Jyotibrat/Flanora-AI/releases/tag/v1.0.0",
+    "action": "View the GitHub release"
   }
 ]

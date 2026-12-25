@@ -16,3 +16,5 @@ temp_clone/
 backend/*
 
 temporary/
+
+CHANGELOG-DEPLOYMENT.md

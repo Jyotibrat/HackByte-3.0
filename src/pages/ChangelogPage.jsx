@@ -38,7 +38,6 @@ export default function ChangelogPage() {
                 onClick={() => setCategory(item)}>{item}</button>
             ))}
           </div>
-          <small>Preview · Dates reflect code commits</small>
         </div>
         <div aria-live="polite" className="sr-only">{updates.length} {category} updates</div>
         {updates.map(entry => (
