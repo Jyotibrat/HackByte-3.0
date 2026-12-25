@@ -6,6 +6,7 @@ import HomePage from "./pages/HomePage";
 import ModelsPage from "./pages/ModelsPage";
 import KnowMorePage from "./pages/KnowMorePage";
 import ContributorsPage from "./pages/ContributorsPage";
+import ChangelogPage from "./pages/ChangelogPage";
 import ResultsPage from "./pages/ResultsPage";
 import FlanoraV1Page from "./pages/FlanoraV1Page";
 import DallEPage from "./pages/DallEPage";
@@ -43,6 +44,7 @@ function AnimatedRoutes() {
           <Route path="/models/flanora-v1" element={<FlanoraV1Page />} />
           <Route path="/models/flanora-v2" element={<DallEPage />} />
           <Route path="/team" element={<ContributorsPage />} />
+          <Route path="/changelog" element={<ChangelogPage />} />
           <Route path="/showcase" element={<ResultsPage />} />
           <Route path="/showcase/flanora-v1" element={<ShowcaseFlanoraV1 />} />
           <Route path="/showcase/flanora-v2" element={<ShowcaseFlanoraV2 />} />

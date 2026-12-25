@@ -171,8 +171,10 @@ function Navbar({ variant = "marketing", scrollState }) {
       setIsScrolled(scrollState);
       return undefined;
     }
+    // The showcase consumes scroll distance while its gallery stays pinned.
+    const gallery = pathname === "/showcase" ? document.querySelector(".showcase-panel") : null;
     const update = () => {
-      setIsScrolled(window.scrollY > 28);
+      setIsScrolled(gallery ? gallery.getBoundingClientRect().top < -0.5 : window.scrollY > 28);
       const el = progressRef.current;
       if (el) {
         const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -181,7 +183,11 @@ function Navbar({ variant = "marketing", scrollState }) {
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [scrollState, pathname]);
 
   // Close mega panel on route change
@@ -232,12 +238,12 @@ function Navbar({ variant = "marketing", scrollState }) {
   };
 
   // ── Derived state ──────────────────────────────────────────────────────────
-  const lightThemePaths = ["/about", "/features", "/models", "/models/flanora-v1", "/models/flanora-v2", "/showcase", "/showcase/flanora-v1", "/showcase/flanora-v2", "/team", "/download", "/donate"];
+  const lightThemePaths = ["/changelog", "/about", "/features", "/models", "/models/flanora-v1", "/models/flanora-v2", "/showcase", "/showcase/flanora-v1", "/showcase/flanora-v2", "/team", "/download", "/donate"];
   const isLightTheme = lightThemePaths.includes(pathname) || pathname.startsWith("/research") || pathname.startsWith("/policies");
 
   const allowedScrollProgressPaths = [
     "/", "/about", "/features", "/models", "/models/flanora-v1", "/models/flanora-v2",
-    "/research", "/showcase", "/research/publications/survey-paper-2025",
+    "/research", "/showcase", "/changelog", "/research/publications/survey-paper-2025",
   ];
   const showScrollProgress = allowedScrollProgressPaths.includes(pathname) || pathname.startsWith("/policies");
 
