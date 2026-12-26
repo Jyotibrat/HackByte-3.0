@@ -2,9 +2,9 @@
 id: "flanora-v1-release"
 date: "2026-12-24"
 category: "Models"
-title: "Flanora-v1 research release"
+title: "Flanora-v1 research archive tagged v1.0.0"
 version: "1.0.0"
-summary: "The first Flanora research release brings together the training notebook, generated floor plans and results from 67 held-out examples spanning studios through five-bedroom homes."
+summary: "The v1.0.0 GitHub release gives the existing training notebook, evaluation results and generated examples a permanent reference. The model weights are unchanged."
 link: "https://github.com/Jyotibrat/Flanora-AI/releases/tag/v1.0.0"
 action: "View the GitHub release"
 ---

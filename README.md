@@ -4,7 +4,7 @@ This worktree holds the hand-written changelog for [Flanora AI](https://flanora-
 
 ## Publication queue
 
-[index.json](index.json) lists approved entries newest first. The Flanora-v1 release and [survey page update](entries/2026/2026-12-21-survey-paper.md) are indexed. The survey entry uses the [website commit date](https://github.com/Jyotibrat/HackByte-3.0/commit/a2d8386). Confirm the public dates of the remaining drafts before indexing them.
+[index.json](index.json) lists approved entries newest first. The survey date records the [workshop presentation](https://generativeaiandhci.github.io/) and [PDF upload](https://github.com/GenerativeAIandHCI/GenerativeAIandHCI.github.io/commit/4677fe2a6756ebf94f8f6150bfb6a507f5805ed8). The August model and dataset launches are distinct from the December GitHub snapshot. Verify the dates of the remaining drafts before indexing them.
 
 | Draft | Source commit |
 | --- | --- |
