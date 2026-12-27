@@ -2511,8 +2511,8 @@
 // =============================================================================
 
 .flanora-contact-page {
-  background: $bg-primary;
-  color: $fg-primary;
+  background: #f8f7f5;
+  color: #1a1a1a;
   display: grid;
   font-family: "Martel Sans", sans-serif;
   grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
@@ -2521,19 +2521,18 @@
 }
 
 .flanora-contact-photo {
-  background: linear-gradient(135deg, rgba($bg-deeper, 0.28), rgba($bg-deeper, 0.86)),
-    url("/contact/contact-reference.png") center / cover;
+  background: url("/contact/contact-reference.png") center / cover;
   min-height: 720px;
 }
 
 .flanora-contact-panel {
   align-self: center;
-  padding: 80px clamp(32px, 7vw, 104px);
+  padding: 112px clamp(32px, 7vw, 104px) 138px;
 }
 
 .flanora-contact-kicker,
 .flanora-contact-aside>div>span {
-  color: $accent-teal;
+  color: #1a1a1a;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -2549,7 +2548,7 @@
 }
 
 .flanora-contact-panel>p {
-  color: rgba($fg-primary, 0.65);
+  color: rgba(#1a1a1a, 0.65);
   font-size: 0.95rem;
   line-height: 1.65;
   margin: 0;
@@ -2559,12 +2558,12 @@
 .flanora-contact-form {
   display: grid;
   gap: 22px;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 42px;
 }
 
 .flanora-contact-form label {
-  color: rgba($fg-primary, 0.8);
+  color: rgba(#1a1a1a, 0.8);
   display: grid;
   font-size: 0.78rem;
   font-weight: 700;
@@ -2575,10 +2574,13 @@
 .flanora-contact-form textarea {
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba($fg-primary, 0.35);
+  border-bottom: 1px solid rgba(#1a1a1a, 0.35);
   border-radius: 0;
-  color: $fg-primary;
+  color: #1a1a1a;
   font: inherit;
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
   outline: 0;
   padding: 8px 0;
   transition: border-color 0.18s ease;
@@ -2591,20 +2593,20 @@
 
 .flanora-contact-form input:focus,
 .flanora-contact-form textarea:focus {
-  border-color: $accent-teal;
+  border-color: #1a1a1a;
+  box-shadow: 0 1px #1a1a1a;
 }
 
 .flanora-contact-message,
-.flanora-contact-form button,
-.flanora-contact-status {
+.flanora-contact-form button {
   grid-column: 1 / -1;
 }
 
 .flanora-contact-form button {
-  background: $accent-teal;
+  background: #1a1a1a;
   border: 0;
   border-radius: 999px;
-  color: $bg-primary;
+  color: #f8f7f5;
   cursor: pointer;
   font: inherit;
   font-size: 0.82rem;
@@ -2619,11 +2621,15 @@
   margin-left: 8px;
 }
 
-.flanora-contact-status {
-  color: $accent-cyan-lt;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  margin: 0;
+.flanora-contact-form button:hover {
+  background: transparent;
+  color: #1a1a1a;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.flanora-contact-form input:autofill {
+  box-shadow: inset 0 0 0 100px #f8f7f5;
+  -webkit-text-fill-color: #1a1a1a;
 }
 
 .flanora-contact-aside {
@@ -2641,7 +2647,7 @@
 }
 
 .flanora-contact-aside a {
-  color: $fg-primary;
+  color: #1a1a1a;
   font-size: 0.84rem;
   text-decoration: none;
 }
@@ -2658,7 +2664,7 @@
 .flanora-contact-socials a,
 .flanora-contact-instagram {
   align-items: center;
-  border: 1px solid rgba($fg-primary, 0.38);
+  border: 1px solid rgba(#1a1a1a, 0.38);
   border-radius: 50%;
   display: inline-flex;
   height: 30px;
@@ -2667,11 +2673,11 @@
 }
 
 .flanora-contact-socials a:hover {
-  background: $fg-primary;
-  color: $bg-primary;
+  background: #1a1a1a;
+  color: #f8f7f5;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1000px) {
   .flanora-contact-page {
     grid-template-columns: 1fr;
   }
@@ -2681,13 +2687,12 @@
   }
 
   .flanora-contact-panel {
-    padding: 120px 24px 170px;
+    padding: 120px 24px 40px;
   }
 
   .flanora-contact-aside {
-    bottom: 42px;
-    left: 24px;
-    right: auto;
+    position: static;
+    padding: 0 24px 42px;
   }
 }
 

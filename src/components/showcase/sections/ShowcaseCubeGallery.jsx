@@ -13,7 +13,7 @@ export default function ShowcaseCubeGallery({ plans }) {
   const panel = useRef(null);
   const preview = useRef(null);
   const [index, setIndex] = useState(0);
-  const { version, image } = plans[index];
+  const { version, image, placeholder } = plans[index];
   const [y, x] = faces[index];
   const model = "Flanora-" + version;
   const last = plans.length - 1;
@@ -53,7 +53,7 @@ export default function ShowcaseCubeGallery({ plans }) {
         </header>
         <div className="showcase-stage">
           <div className="showcase-copy">
-            <p>Gallery sample {number(index + 1)} / {number(plans.length)}</p>
+            <p>{placeholder ? "Placeholder" : "Gallery sample"} {number(index + 1)} / {number(plans.length)}</p>
             <h2 aria-live="polite">Flanora<em>-{version}</em></h2>
             <Link to={"/showcase/flanora-" + version}>View {model} gallery <ArrowUpRight /></Link>
           </div>
@@ -81,7 +81,7 @@ export default function ShowcaseCubeGallery({ plans }) {
       </div>
       <dialog ref={preview} className="showcase-preview" aria-label="Floor plan preview">
         <button aria-label="Close preview" onClick={() => preview.current.close()}><X /></button>
-        <img src={image} alt={model + " floor plan " + (index + 1)} />
+        <img src={image} alt={(placeholder ? "Placeholder" : model) + " floor plan " + (index + 1)} />
       </dialog>
     </section>
   );

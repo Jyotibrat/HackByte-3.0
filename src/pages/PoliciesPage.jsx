@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowUpRight, ShieldCheck, ChevronRight } from "lucide-react";
 import privacyPolicyMarkup from "../content/privacy-policy.html?raw";
@@ -7,6 +8,13 @@ import "./ResearchPage.css";
 
 function PoliciesPage() {
   const { policy } = useParams();
+  useEffect(() => {
+    const previous = document.title;
+    const title = policy === "terms-of-use" ? "Terms of Use"
+      : policy === "privacy-policy" ? "Privacy Policy" : "Policies";
+    document.title = "Flanora AI | " + title;
+    return () => { document.title = previous; };
+  }, [policy]);
 
   if (policy === "privacy-policy" || policy === "terms-of-use") {
     const markup = policy === "privacy-policy" ? privacyPolicyMarkup : termsOfUseMarkup;

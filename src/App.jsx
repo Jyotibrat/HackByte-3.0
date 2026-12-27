@@ -48,6 +48,7 @@ function AnimatedRoutes() {
           <Route path="/showcase" element={<ResultsPage />} />
           <Route path="/showcase/flanora-v1" element={<ShowcaseFlanoraV1 />} />
           <Route path="/showcase/flanora-v2" element={<ShowcaseFlanoraV2 />} />
+          <Route path="/showcase/flanora-v2.1" element={<ShowcaseFlanoraV2 preview />} />
           <Route path="/research" element={<ResearchPage />} />
           <Route path="/download" element={<DownloadPage />} />
           <Route path="/research/publications" element={<ResearchCategoryPage />} />

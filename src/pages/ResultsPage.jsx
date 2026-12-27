@@ -10,10 +10,10 @@ import v2Third from "../assets/showcase/flanora-v2/test_0005.png";
 const plans = [
   { version: "v1", image: v1First },
   { version: "v2", image: v2First },
+  { version: "v2.1", image: v1Third, placeholder: true },
   { version: "v1", image: v1Second },
   { version: "v2", image: v2Second },
-  { version: "v1", image: v1Third },
-  { version: "v2", image: v2Third },
+  { version: "v2.1", image: v2Third, placeholder: true },
 ];
 
 export default function ResultsPage() {

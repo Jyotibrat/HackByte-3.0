@@ -238,12 +238,12 @@ function Navbar({ variant = "marketing", scrollState }) {
   };
 
   // ── Derived state ──────────────────────────────────────────────────────────
-  const lightThemePaths = ["/changelog", "/about", "/features", "/models", "/models/flanora-v1", "/models/flanora-v2", "/showcase", "/showcase/flanora-v1", "/showcase/flanora-v2", "/team", "/download", "/donate"];
+  const lightThemePaths = ["/contact", "/changelog", "/about", "/features", "/models", "/models/flanora-v1", "/models/flanora-v2", "/showcase", "/showcase/flanora-v1", "/showcase/flanora-v2", "/showcase/flanora-v2.1", "/team", "/download", "/donate"];
   const isLightTheme = lightThemePaths.includes(pathname) || pathname.startsWith("/research") || pathname.startsWith("/policies");
 
   const allowedScrollProgressPaths = [
     "/", "/about", "/features", "/models", "/models/flanora-v1", "/models/flanora-v2",
-    "/research", "/showcase", "/changelog", "/research/publications/survey-paper-2025",
+    "/research", "/showcase", "/contact", "/changelog", "/research/publications/survey-paper-2025",
   ];
   const showScrollProgress = allowedScrollProgressPaths.includes(pathname) || pathname.startsWith("/policies");
 

@@ -370,7 +370,9 @@ HackByte-3.0/
 
 ## 🔹 Frontend Deployment
 
-👉 [**Live Frontend Preview**](https://hack-byte-3-0.vercel.app/)
+👉 [**Flanora AI website**](https://flanora-ai.becore.space/) · [**Changelog**](https://flanora-ai.becore.space/changelog)
+
+Write and approve updates in the [independent changelog branch](https://github.com/Jyotibrat/HackByte-3.0/tree/changelog). A successful push validation requests a production build of `main`. The website reads indexed entries from a validated commit during the build.
 
 ⚠️ **Note**: Backend deployment is currently under development. Please follow the setup instructions below to run the full application locally.
 
