@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+:root{--line:#d9d8d3;--green:#226e52;--bar:#439671;--amber:#d89b39;--red:#c86759;--muted:#636660;font:16px "Geist Variable",sans-serif;color:#1a1a1a;background:#f8f7f5}
+body,h1,h2,h3,p{margin:0}
+nav,main{width:min(90%,1020px);margin:auto}
+header{border-bottom:1px solid var(--line)}
+nav,.row,.heading,.legend,.axis,.health,a,.ranges,summary{display:flex;align-items:center}
+nav,.axis,.heading{justify-content:space-between}
+nav{height:80px}
+a{color:inherit;text-decoration:none;gap:7px}
+.brand{font-size:24px;font-weight:650;letter-spacing:-1.2px}
+svg:not(.plan){width:17px;height:17px;stroke-width:1.7}
+.back{border:1px solid;border-radius:30px;font-size:14px;padding:10px 17px;transition:.2s}
+.back:hover{background:#1a1a1a;color:white}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:45px 0 54px}
+.plan{width:34%;color:#356a55}
+h1,h2{font-family:"Playfair Display Variable",Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.12}
+h1{font-size:clamp(50px,7.3vw,86px);margin:9px 0 24px}
+.health{gap:11px;color:var(--green);font-size:18px;font-weight:500}
+.health svg.lucide{width:24px;height:24px;padding:4px;background:var(--green);border-radius:50%;stroke:white;stroke-width:3}
+h2{font-size:clamp(29px,3vw,38px)}
+.heading,.history h2{padding-bottom:19px;border-bottom:1px solid}
+.ranges{gap:3px;border:1px solid var(--line);padding:4px;border-radius:40px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.ranges button{border-radius:30px;padding:7px 14px;font-size:13px}
+.ranges button:hover{background:#e7e6e1}
+.ranges [aria-pressed=true]{color:white;background:#20211f}
+article{padding:22px 0;border-bottom:1px solid var(--line)}
+article:last-of-type{border:none;padding-bottom:9px}
+.row{gap:10px;margin-bottom:14px}
+.row svg.lucide{width:20px;height:20px}
+h3{font-weight:500;font-size:17px;letter-spacing:-.35px}
+.row span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row small{margin-left:auto;color:var(--green);font-weight:500}
+.row small:before,.legend span:before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;background:var(--bar);border-radius:50%;vertical-align:2px}
+.chart{position:relative;display:flex;height:30px}
+.bar{flex:1;min-width:0;display:flex;justify-content:center}
+.bar:before{content:"";width:calc(100% - clamp(1px,.26vw,4px));border-radius:2px;background:var(--bar)}
+.bar.Degraded:before,.legend span:nth-child(2):before{background:var(--amber)}
+.bar.Outage:before,.legend span:last-child:before{background:var(--red)}
+.bar:is(:focus,:hover):before{filter:brightness(.72)}
+.bar:hover:after,.chart:not(:has(.bar:hover)) .bar:focus:after{content:attr(aria-label);position:absolute;bottom:calc(100% + 6px);left:var(--anchor);transform:translateX(calc(-1 * var(--anchor)));background:#222;color:white;padding:8px 12px;font-size:12px;white-space:nowrap;pointer-events:none;border-radius:6px;z-index:2}
+.axis,.legend{font-size:13px;color:var(--muted)}
+.legend{justify-content:center;gap:22px;margin:24px 0 72px}
+summary{gap:20px;cursor:pointer;padding:23px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary strong{font-weight:500}
+summary time{color:var(--muted);min-width:120px;font-size:14px}
+summary span{margin-left:auto;color:var(--green);font-size:13px}
+details{border-bottom:1px solid var(--line)}
+details[open] svg{transform:rotate(45deg)}
+details p{margin:0 0 10px 140px;font-size:15px;line-height:1.55;color:var(--muted)}
+details p:last-child{margin-bottom:24px}
+@media(max-width:700px){
+nav{height:68px}.brand{font-size:21px}.back{font-size:13px;padding:8px 13px}
+.hero{padding:44px 0}.plan{display:none}h1{font-size:clamp(40px,12vw,72px)}.health{font-size:16px}
+.heading{align-items:start;flex-direction:column;gap:16px}
+.ranges{width:100%}.ranges button{flex:1;padding-inline:4px}
+.row{gap:6px;flex-wrap:wrap}.row small{font-size:12px}.row span{order:4;width:100%;padding-left:26px;font-size:12px}.row span:after{content:" uptime"}
+h3{font-size:15px}.chart{height:26px}.legend{gap:12px;font-size:12px;margin-bottom:50px}
+summary{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px}summary strong{grid-area:2/1/3/3}summary svg{grid-area:1/3/3/4}
+details p{margin-left:0}
+}

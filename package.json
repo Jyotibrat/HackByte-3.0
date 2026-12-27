@@ -1,0 +1,1 @@
+{"name":"flanora-status","private":true,"version":"0.1.0","type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},"dependencies":{"@fontsource-variable/geist":"^6.0.0","@fontsource-variable/josefin-sans":"^6.0.0","@fontsource-variable/playfair-display":"^6.0.0","@fontsource/martel-sans":"^6.0.0","lucide":"^1.96.0","vite":"^6.4.6"}}
