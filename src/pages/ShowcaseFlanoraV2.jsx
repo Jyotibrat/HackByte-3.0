@@ -1,13 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { InfiniteCanvas } from '../components/showcase-v2/InfiniteCanvas.jsx';
 
-const imageModules = import.meta.glob('../assets/showcase/flanora-v2/*.png', { eager: true });
-
-const getImageUrl = (name) => {
-  const path = `../assets/showcase/flanora-v2/${name}`;
-  return imageModules[path]?.default || imageModules[path];
-};
+import { previewImages, v2Images } from '../lib/showcaseImages';
 
 const ShowcaseFlanoraV2 = ({ preview = false }) => {
   useEffect(() => {
@@ -16,30 +11,15 @@ const ShowcaseFlanoraV2 = ({ preview = false }) => {
     return () => { document.title = previous; };
   }, [preview]);
 
-  const [media, setMedia] = useState([]);
+  const media = preview ? previewImages : v2Images;
+  const { state } = useLocation();
   const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    // Generate media array from the imports
-    const mediaItems = [];
-    for (let i = 0; i <= 66; i++) {
-      const idx = i.toString().padStart(4, '0');
-      const url = getImageUrl(`test_${idx}.png`);
-      if (url) {
-        mediaItems.push({
-          id: `item_${i}`,
-          url: url,
-          title: `Item ${i}`,
-        });
-      }
-    }
-    setMedia(mediaItems);
-  }, []);
 
   return (
     <div style={{ width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden', backgroundColor: '#f8f7f5' }}>
       
-      {progress < 100 && (
+      {!media.length && <p role="status" className="grid h-full place-items-center">No samples available yet.</p>}
+      {media.length > 0 && progress < 100 && (
         <div className="fixed inset-0 z-[10000] bg-[#f8f7f5] flex flex-col items-center justify-center">
           <div className="text-xl font-light mb-4 text-black">Loading Textures... {progress}%</div>
           <div className="w-[100px] h-[1px] bg-[#9b9b9b] origin-left animate-[loaderAnim_1.5s_ease-in-out_infinite_alternate_forwards]" />
@@ -65,6 +45,7 @@ const ShowcaseFlanoraV2 = ({ preview = false }) => {
         )}
         <Link 
           to="/showcase"
+          state={{ face: state?.face }}
           className="flex items-center gap-2 bg-[#1a1a1a] text-white px-5 py-3 rounded-full hover:bg-black transition-colors"
           style={{ fontFamily: 'inherit' }}
         >

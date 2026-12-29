@@ -114,11 +114,10 @@ export default class Slider {
 
   /** Rebuild the loop when the viewport size settles */
   resize() {
-    let id;
 
     this.resizeHandler = () => {
-      clearTimeout(id);
-      id = setTimeout(() => {
+      clearTimeout(this.resizeTimer);
+      this.resizeTimer = setTimeout(() => {
         this.rebuild();
       }, 200);
     };
@@ -127,6 +126,7 @@ export default class Slider {
   }
 
   destroy() {
+    clearTimeout(this.resizeTimer);
     if (this.resizeHandler) window.removeEventListener("resize", this.resizeHandler);
     if (this.observer) this.observer.kill();
     if (this.loop) this.loop.kill();

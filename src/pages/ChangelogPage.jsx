@@ -2,13 +2,11 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import entries from "../data/changelog.json";
-import first from "../assets/showcase/flanora-v1/test_0000.png";
-import second from "../assets/showcase/flanora-v2/test_0003.png";
-import third from "../assets/showcase/flanora-v1/test_0001.png";
+import { v1Images, v2Images } from "../lib/showcaseImages";
 import drawing from "../assets/models/flanora-v1/screen.png";
 import "./ChangelogPage.css";
 
-const illustrations = { gallery: [first, second, third], plan: [drawing] };
+const illustrations = { gallery: [v1Images[0], v2Images[3] ?? v2Images[0], v1Images[1]].filter(Boolean).map(image => image.url), plan: [drawing] };
 const categories = ["All", ...new Set(entries.map(entry => entry.category))];
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
@@ -52,7 +50,7 @@ export default function ChangelogPage() {
               </div>
               {entry.art && (
                 <div className="change-art" aria-hidden="true">
-                  {illustrations[entry.art].map(src => <img key={src} src={src} alt="" loading="lazy" />)}
+                  {illustrations[entry.art].map((src, index) => <img key={index} src={src} alt="" loading="lazy" />)}
                 </div>
               )}
             </div>

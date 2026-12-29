@@ -84,8 +84,7 @@
   .changelog time { padding: 0; color: #605d58; }
   .changelog article .change-entry { padding: 8px 0 0; border: 0; gap: 24px; }
   .change-entry::before { display: none; }
-  .flanora-navbar-light:not(.is-scrolled):has(~ main .changelog) { background: #f8f7f5f0; border-color: #1a1a1a26; }
-  .flanora-navbar-light:not(.is-scrolled):has(~ main .changelog) .flanora-mobile-toggle span { background: #1a1a1a; }
+
 }
 @media (max-width: 640px) {
   .change-entry { grid-template-columns: 1fr; }

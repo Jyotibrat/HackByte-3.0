@@ -168,12 +168,3 @@
   .v1-copy p { line-height: 1.55; }
   .v1-links { margin-top: 14px; gap: 12px; }
 }
-@media (max-width: 900px) {
-  .flanora-navbar-light:not(.is-scrolled):has(~ main .v1-page) {
-    background: rgba(248, 247, 245, .94);
-    border-color: rgba(26, 26, 26, .15);
-  }
-  .flanora-navbar-light:not(.is-scrolled):has(~ main .v1-page) .flanora-mobile-toggle span {
-    background: #1a1a1a;
-  }
-}

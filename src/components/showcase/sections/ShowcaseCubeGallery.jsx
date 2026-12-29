@@ -1,24 +1,34 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useLayoutEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from "lucide-react";
 import { CHAT_URL } from "../../../lib/siteLinks";
 import "./ShowcasePage.css";
 
-// Each plan owns one face. Invert its rotations to bring it upright.
-const faces = [[0, 0], [90, 0], [90, 90], [180, 0], [270, 0], [270, -90]];
 const number = value => String(value).padStart(2, "0");
+
+// Browser Back restores a history entry. The gallery Back link passes its face explicitly.
+const savedFaces = new Map();
 
 export default function ShowcaseCubeGallery({ plans }) {
   const track = useRef(null);
   const panel = useRef(null);
   const preview = useRef(null);
-  const [index, setIndex] = useState(0);
-  const { version, image, placeholder } = plans[index];
-  const [y, x] = faces[index];
+  const { key, state } = useLocation();
+  const [initialFace] = useState(() => {
+    const face = savedFaces.get(key) ?? state?.face;
+    return Number.isInteger(face) && plans[face] ? face : 0;
+  });
+  const [index, setIndex] = useState(initialFace);
+  const { version, image, placeholder, comingSoon } = plans[index];
   const model = "Flanora-" + version;
   const last = plans.length - 1;
 
-  useEffect(() => {
+  // Wait until PageTransition has mounted the actual track, before its first paint.
+  useLayoutEffect(() => {
+    const distance = track.current.offsetHeight - panel.current.offsetHeight;
+    // The opening scale animation temporarily offsets getBoundingClientRect().
+    const top = initialFace ? track.current.offsetTop + Math.max(0, distance) * initialFace / last : 0;
+    window.scrollTo({ top, behavior: "instant" });
     const sync = () => {
       const distance = track.current.offsetHeight - panel.current.offsetHeight;
       if (distance <= 0 || preview.current.open) return;
@@ -32,7 +42,7 @@ export default function ShowcaseCubeGallery({ plans }) {
       window.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
     };
-  }, [last]);
+  }, [last, initialFace]);
 
   function select(next) {
     const distance = track.current.offsetHeight - panel.current.offsetHeight;
@@ -48,40 +58,46 @@ export default function ShowcaseCubeGallery({ plans }) {
       <div ref={panel} className="showcase-panel">
         <header>
           <h1>Showcase</h1>
-          <span>Scroll or select a plan below</span>
+          <span>Scroll or select a model below</span>
           <a href={CHAT_URL}>Try Flanora <ArrowUpRight /></a>
         </header>
         <div className="showcase-stage">
           <div className="showcase-copy">
-            <p>{placeholder ? "Placeholder" : "Gallery sample"} {number(index + 1)} / {number(plans.length)}</p>
+            <p>{placeholder ? "Placeholder" : "Model"} {number(index + 1)} / {number(plans.length)}</p>
             <h2 aria-live="polite">Flanora<em>-{version}</em></h2>
-            <Link to={"/showcase/flanora-" + version}>View {model} gallery <ArrowUpRight /></Link>
+            {comingSoon ? <span className="showcase-status">Coming soon</span> : (
+              <Link to={"/showcase/flanora-" + version} state={{ face: index }}
+                onClick={() => savedFaces.set(key, index)}>View {model} gallery <ArrowUpRight /></Link>
+            )}
           </div>
-          <button className="showcase-view" aria-label={"Enlarge " + model + " floor plan " + (index + 1)}
+          <button className="showcase-view" disabled={!image} aria-label={comingSoon ? "Flanora-v3 coming soon" : image ? "Enlarge " + model + " floor plan" : "No samples available yet"}
             onClick={() => preview.current.showModal()}>
-            <span className="showcase-cube" style={{ transform: "translateZ(calc(-0.5 * var(--side))) rotateX(" + -x + "deg) rotateY(" + -y + "deg)" }}>
+            <span className="showcase-cube" style={{ transform: "translateZ(calc(-0.5 * var(--side))) rotateY(" + -90 * index + "deg)" }}>
               {plans.map((plan, i) => (
-                <img key={plan.version + plan.image} src={plan.image} alt=""
-                  style={{ transform: "rotateY(" + faces[i][0] + "deg) rotateX(" + faces[i][1] + "deg) translateZ(calc(0.5 * var(--side)))" }} />
+                <span key={plan.version} className="showcase-face" aria-hidden="true"
+                  style={{ transform: "rotateY(" + i * 90 + "deg) translateZ(calc(0.5 * var(--side)))" }}>
+                  {plan.comingSoon ? <span className="showcase-teaser">v3</span> :
+                    plan.image ? <img src={plan.image} alt="" /> : "No samples available yet."}
+                </span>
               ))}
             </span>
-            <Maximize2 />
+            {image && <Maximize2 />}
           </button>
         </div>
         <div className="showcase-controls">
-          <button disabled={!index} onClick={() => select(index - 1)} aria-label="Previous plan"><ArrowLeft /></button>
+          <button disabled={!index} onClick={() => select(index - 1)} aria-label="Previous model"><ArrowLeft /></button>
           <div>
             {plans.map((plan, i) => (
-              <button key={plan.version + plan.image} aria-label={"Show plan " + (i + 1) + ", Flanora-" + plan.version}
+              <button key={i} aria-label={"Show model " + (i + 1) + ", Flanora-" + plan.version}
                 aria-pressed={index === i} onClick={() => select(i)}>{number(i + 1)}</button>
             ))}
           </div>
-          <button disabled={index === last} onClick={() => select(index + 1)} aria-label="Next plan"><ArrowRight /></button>
+          <button disabled={index === last} onClick={() => select(index + 1)} aria-label="Next model"><ArrowRight /></button>
         </div>
       </div>
       <dialog ref={preview} className="showcase-preview" aria-label="Floor plan preview">
         <button aria-label="Close preview" onClick={() => preview.current.close()}><X /></button>
-        <img src={image} alt={(placeholder ? "Placeholder" : model) + " floor plan " + (index + 1)} />
+        {image && <img src={image} alt={(placeholder ? "Placeholder" : model) + " floor plan"} />}
       </dialog>
     </section>
   );

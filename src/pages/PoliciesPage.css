@@ -1,0 +1,69 @@
+.policy-directory {
+  width: min(1120px, 90%);
+  margin: auto;
+  padding: clamp(120px, 16svh, 180px) 0 100px;
+  min-height: 85svh;
+}
+.policy-directory :is(header, .policy-help, .policy-back),
+.policy-directory .policy-help a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.policy-directory header { align-items: end; margin-bottom: 48px; }
+.policy-directory :is(h1, h2) {
+  margin: 0;
+  font: 400 clamp(54px, 6.6vw, 96px)/1.08 "Playfair Display", serif;
+  letter-spacing: -.045em;
+}
+.policy-directory h2 { font-size: clamp(30px, 3.3vw, 44px); }
+.policy-directory p { margin: 0; color: #51514f; line-height: 1.55; }
+.policy-directory header p { max-width: 340px; text-align: right; font-size: 18px; }
+.policy-directory ol { list-style: none; margin: 0; padding: 0; border-block: 1px solid currentColor; }
+.policy-directory li + li { border-top: 1px solid #cbc9c4; }
+.policy-directory a { color: inherit; text-decoration: none; }
+.policy-directory li a {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  grid-template-columns: 6% 42% minmax(0, 1fr) 28px;
+  justify-items: start;
+  text-align: left;
+  gap: 20px;
+  padding: 38px 12px;
+}
+.policy-directory li span { font: 14px monospace; color: #656561; }
+.policy-directory li strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.policy-directory li svg { width: 28px; height: 28px; stroke-width: 1.5; }
+.policy-directory li a:is(:hover, :focus-visible) { background: #efeeeb; }
+.policy-directory .policy-help { margin-top: 42px; font-size: 18px; }
+.policy-help a {
+  padding: 12px 21px;
+  border: 1px solid;
+  border-radius: 40px;
+  font-size: 14px;
+}
+.policy-help a:hover { background: #1a1a1a; color: white; }
+.policy-directory .policy-back { width: fit-content; margin-bottom: 42px; }
+.policy-back:hover { text-decoration: underline; }
+.policy-directory .license-note { margin-top: 24px; font-size: 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .policy-directory li :is(a, svg) { transition: transform .25s ease, background-color .25s ease; }
+  .policy-directory li a:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+}
+@media (max-width: 780px) {
+  .policy-directory :is(header, .policy-help) { flex-direction: column; align-items: start; }
+  .policy-directory header { margin-bottom: 32px; }
+  .policy-directory header p { text-align: left; }
+  .policy-directory li a { grid-template-columns: 1fr auto; gap: 12px; padding: 24px 6px; }
+  .policy-directory li svg { grid-area: 1 / 2; }
+  .policy-directory li :is(h2, div) { grid-column: 1 / -1; }
+  .policy-directory h1 { font-size: clamp(42px, 10vw, 64px); }
+}

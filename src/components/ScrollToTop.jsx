@@ -5,7 +5,8 @@ export default function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // The cube restores its own position after the outgoing gallery fades out.
+    if (pathname !== "/showcase") window.scrollTo(0, 0);
   }, [pathname]);
 
   return null;

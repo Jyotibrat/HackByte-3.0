@@ -1,20 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { v1Images } from '../lib/showcaseImages';
 import Reveal from '../utils/Reveal';
 import Slider from '../utils/Slider';
 import Transition from '../utils/Transition';
 import './ShowcaseFlanoraV1.css';
 import imagesLoaded from 'imagesloaded';
 
-const imageModules = import.meta.glob('../assets/showcase/flanora-v1/*.png', { eager: true });
-
-// Helper to get image URL by name
-const getImageUrl = (name) => {
-  const path = `../assets/showcase/flanora-v1/${name}`;
-  return imageModules[path]?.default || imageModules[path];
-};
-
-const slidesData = [
+const captions = [
   { img: 'test_0000.png', title: 'Inherited Light', desc: 'A subtle study in how illumination travels through history.' },
   { img: 'test_0001.png', title: 'Red Earth Theory', desc: 'Theoretical landscapes born of rust and dust.' },
   { img: 'test_0002.png', title: 'Soft Sovereignty', desc: 'The gentle power of nature reclaiming structure.' },
@@ -34,18 +26,24 @@ const slidesData = [
   { img: 'test_0016.png', title: 'Final Blueprint', desc: 'The ultimate design before execution.' },
 ];
 
+const slidesData = v1Images.map(({ url, title }, i) => {
+  const caption = captions.find(item => item.img === title);
+  return { url, title: caption?.title ?? 'Flanora-v1 sample ' + (i + 1), desc: caption?.desc };
+});
+
 const ShowcaseFlanoraV1 = () => {
   const containerRef = useRef(null);
   const sliderRef = useRef(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || !slidesData.length) return;
 
     // Wait for all images to load before initializing GSAP to avoid height calculation issues
     const imgLoad = imagesLoaded(containerRef.current);
     
-    imgLoad.on('always', () => {
+    const events = new AbortController();
+    const init = () => {
       setIsLoaded(true);
       
       // Initialize Transition
@@ -78,34 +76,35 @@ const ShowcaseFlanoraV1 = () => {
           transition.open(slide, index);
         };
 
-        slide.addEventListener("click", openSlide);
+        slide.addEventListener("click", openSlide, { signal: events.signal });
         slide.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             openSlide();
           }
-        });
+        }, { signal: events.signal });
       });
 
       const backBtn = document.querySelector(".content__back");
       if (backBtn) {
-        backBtn.addEventListener("click", () => transition.close());
+        backBtn.addEventListener("click", () => transition.close(), { signal: events.signal });
       }
 
       const handleKeyDown = (e) => {
         if (e.key === "Escape") transition.close();
       };
-      document.addEventListener("keydown", handleKeyDown);
-
-      // Cleanup
-      return () => {
-        slides.forEach(slide => slide.replaceWith(slide.cloneNode(true))); // remove listeners
-        if (backBtn) backBtn.replaceWith(backBtn.cloneNode(true));
-        document.removeEventListener("keydown", handleKeyDown);
-        if (sliderRef.current) sliderRef.current.destroy();
-      };
-    });
+      document.addEventListener("keydown", handleKeyDown, { signal: events.signal });
+    };
+    imgLoad.on('always', init);
+    return () => {
+      imgLoad.off('always', init);
+      events.abort();
+      sliderRef.current?.destroy();
+      sliderRef.current = null;
+    };
   }, []);
+
+  if (!slidesData.length) return <p className="grid h-screen place-items-center">No samples available yet.</p>;
 
   return (
     <div className="showcase-v1-container" ref={containerRef}>
@@ -127,7 +126,7 @@ const ShowcaseFlanoraV1 = () => {
               <div className="gallery__img-wrapper">
                 <img
                   className="gallery__img"
-                  src={getImageUrl(slide.img)}
+                  src={slide.url}
                   alt={slide.title}
                   loading="eager"
                 />

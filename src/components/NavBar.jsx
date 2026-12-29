@@ -1,6 +1,6 @@
 import { CHAT_URL, DOCS_URL } from "@/lib/siteLinks";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import MegaMenuPanel from "./MegaMenuPanel";
 
@@ -152,6 +152,7 @@ function Navbar({ variant = "marketing", scrollState }) {
   const [openMenu, setOpenMenu] = useState(null);       // "models" | "research" | "profile" | null
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const navbarRef = useRef(null);
   const progressRef = useRef(null);
   const openTimerRef = useRef(null);
   const closeTimerRef = useRef(null);
@@ -166,15 +167,16 @@ function Navbar({ variant = "marketing", scrollState }) {
   };
 
   // Scroll listener + progress bar
-  useEffect(() => {
-    if (typeof scrollState === "boolean") {
-      setIsScrolled(scrollState);
-      return undefined;
-    }
-    // The showcase consumes scroll distance while its gallery stays pinned.
+  useLayoutEffect(() => {
     const gallery = pathname === "/showcase" ? document.querySelector(".showcase-panel") : null;
     const update = () => {
-      setIsScrolled(gallery ? gallery.getBoundingClientRect().top < -0.5 : window.scrollY > 28);
+      // Measure actual panel travel so rotating the pinned cube doesn't darken the bar.
+      const travel = gallery ? -gallery.getBoundingClientRect().top : window.scrollY;
+      const fraction = typeof scrollState === "boolean"
+        ? Number(scrollState)
+        : Math.min(1, Math.max(0, travel / 40));
+      navbarRef.current?.style.setProperty("--nav-scroll", String(fraction));
+      setIsScrolled(fraction >= 0.65);
       const el = progressRef.current;
       if (el) {
         const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -307,6 +309,7 @@ function Navbar({ variant = "marketing", scrollState }) {
       )}
 
       <header
+        ref={navbarRef}
         className={`flanora-navbar${isScrolled ? " is-scrolled" : ""}${isLightTheme ? " flanora-navbar-light" : ""}${hasMegaPanel ? " mega-panel-open" : ""}`}
         onMouseLeave={scheduleClose}
       >

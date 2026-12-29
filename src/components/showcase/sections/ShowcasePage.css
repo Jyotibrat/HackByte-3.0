@@ -68,12 +68,21 @@
   transform-style: preserve-3d;
   transition: transform .72s cubic-bezier(.22,.7,.25,1);
 }
-.showcase-cube img {
+.showcase-view:disabled { cursor: default; }
+.showcase-status { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; }
+.showcase-cube img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.showcase-teaser {
+  font: italic 400 calc(var(--side) * .42)/1 "Playfair Display", serif;
+  letter-spacing: -.07em;
+}
+.showcase-face {
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
   background: white;
   border: 1px solid var(--hairline-border);
   backface-visibility: hidden;
@@ -98,7 +107,7 @@
 html:has(.showcase-preview[open]) { overflow: hidden; }
 
 @media (min-width: 801px) and (min-height: 670px) and (prefers-reduced-motion: no-preference) {
-  .showcase-track { height: 350svh; }
+  .showcase-track { height: 250svh; }
   .showcase-panel { position: sticky; top: 0; }
 }
 @media (max-width: 800px) {
@@ -108,7 +117,7 @@ html:has(.showcase-preview[open]) { overflow: hidden; }
   .showcase-track .showcase-view { grid-row: 1; --side: min(74vw, 44svh); }
   .showcase-copy { text-align: center; padding: 8px 0 16px; }
   .showcase-copy p { margin-bottom: 8px; }
-  .showcase-copy a { margin: 4px auto 0; }
+  .showcase-copy a, .showcase-status { margin: 4px auto 0; }
   .showcase-controls button { width: min(10.5vw, 44px); height: min(10.5vw, 44px); }
   .showcase-view svg { right: 8px; bottom: 6px; }
 }

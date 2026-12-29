@@ -1821,28 +1821,21 @@
 // =============================================================================
 
 .flanora-navbar {
-  background: transparent;
-  border: 0;
+  --nav-scroll: 0;
   left: clamp(18px, 2.25vw, 38px);
   position: fixed !important;
   right: clamp(18px, 2.25vw, 38px);
   top: 14px;
-  transition: background 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-radius 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
   z-index: 90;
-}
-
-.flanora-navbar.is-scrolled {
-  background: rgba($bg-nav-scroll, 0.72);
-  border: 1px solid rgba($white, 0.13);
-  border-radius: 999px;
-  box-shadow: 0 20px 60px rgba($black, 0.22);
-  backdrop-filter: blur(18px) saturate(125%);
+  background: rgba($bg-nav-scroll, calc(.72 * var(--nav-scroll)));
+  border: 1px solid rgba($white, calc(.13 * var(--nav-scroll)));
+  border-radius: calc(30px * var(--nav-scroll));
+  box-shadow: 0 20px 60px rgba($black, calc(.22 * var(--nav-scroll)));
+  backdrop-filter: blur(calc(16px + 2px * var(--nav-scroll))) saturate(calc(100% + 25% * var(--nav-scroll)));
 }
 
 .flanora-navbar.mega-panel-open.is-scrolled {
+  background: rgba($bg-nav-scroll, 0.72);
   border-radius: 29px 29px 0 0;
   border-bottom: 1px solid transparent; // seamlessly connect with panel
   
@@ -2469,11 +2462,8 @@
 }
 
 @media (max-width: 900px) {
-  .flanora-navbar {
-    border: 1px solid rgba($white, 0.13);
-    border-radius: 999px;
-    background: rgba($bg-nav-scroll, 0.72);
-    backdrop-filter: blur(18px);
+  .flanora-navbar-light:not(.is-scrolled) .flanora-mobile-toggle span {
+    background: #1a1a1a;
   }
 
   .flanora-navbar-inner {
