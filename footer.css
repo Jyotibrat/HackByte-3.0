@@ -16,25 +16,28 @@ footer {
   line-height: 1.06;
   letter-spacing: -.055em;
 }
+.footer-intro > div { display: flex; flex-direction: column; }
+.footer-intro .actions, .footer-brand .try-flanora { margin-top: auto; }
 .footer-intro p { margin: 22px 0 28px; color: #abb5b6; font-size: 17px; }
 .actions { gap: 12px; flex-wrap: wrap; justify-content: start; }
-.actions a,.footer-brand .subscribe {
+.actions a,.footer-brand .try-flanora {
+  min-height: 46px;
   padding: 12px 20px 9px;
   border-radius: 40px;
   border: 1px solid;
   font-weight: 700;
   transition: background .18s, color .18s;
 }
-.actions a:last-child,.actions a:first-child:hover,.footer-brand .subscribe:hover {
+.actions a:last-child,.actions a:first-child:hover,.footer-brand .try-flanora {
   background: #f5ffff;
   border-color: #f5ffff;
   color: #050b0c;
 }
-.actions a:last-child:hover { background: transparent; color: #f5ffff; }
+.actions a:last-child:hover,.footer-brand .try-flanora:hover { background: transparent; color: #f5ffff; }
 .footer-brand { text-align: right; }
 .footer-brand > a { width: fit-content; margin-left: auto; }
 .footer-brand h3 { margin: 30px 0 8px; }
-.footer-brand p { max-width: 300px; margin: 0 0 0 auto; font-size: 14px; }
+.footer-brand p { max-width: 300px; margin: 0 0 28px auto; font-size: 14px; }
 footer h3 { font: inherit; font-weight: 700; letter-spacing: 0; }
 .footer-links { display: grid; grid-template-columns: repeat(5,1fr); gap: 32px; margin: 72px 0; }
 .footer-links h3 { margin-bottom: 18px; }
