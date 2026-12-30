@@ -72,9 +72,35 @@
 .showcase-status { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; }
 .showcase-cube img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .showcase-teaser {
-  font: italic 400 calc(var(--side) * .42)/1 "Playfair Display", serif;
-  letter-spacing: -.07em;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--paper-bg, #f8f7f5);
+  font: 400 calc(var(--side) * .089)/1.12 "Playfair Display", serif;
+  letter-spacing: -.045em;
+  text-align: center;
 }
+.showcase-teaser > span { position: relative; }
+.showcase-teaser svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #536779;
+  opacity: .45;
+  mask-image: linear-gradient(black 23%, transparent 42% 58%, black 77%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .showcase-teaser[data-active="true"] .blueprint-walls path {
+    stroke-dasharray: 1;
+    animation: showcase-draft 1.8s ease-out .32s backwards;
+  }
+  .showcase-teaser[data-active="true"] .blueprint-details {
+    animation: showcase-detail .8s ease-out 1.25s backwards;
+  }
+}
+@keyframes showcase-draft { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes showcase-detail { from { opacity: 0; } to { opacity: 1; } }
 .showcase-face {
   display: grid;
   place-items: center;

@@ -8,7 +8,8 @@ The website uses JavaScript to render its pages. For the full text of the 2025 s
 
 - [Model overview](https://flanora-ai.becore.space/models): Compare the Flanora models.
 - [Flanora-v1](https://flanora-ai.becore.space/models/flanora-v1): The first text-to-image model for residential floor plans.
-- [Flanora-v2](https://flanora-ai.becore.space/models/flanora-v2): A system that combines multiple image models for residential floor planning.
+- [Flanora-v2](https://flanora-ai.becore.space/models/flanora-v2): A research workflow that parses room requirements and draws residential layouts from dimensions and directions.
+- [Flanora-v2.1](https://flanora-ai.becore.space/models/flanora-v2.1): Planned updates to room types, circulation and layout validation. In development.
 - [Showcase](https://flanora-ai.becore.space/showcase): Browse example floor plans.
 
 ## Research

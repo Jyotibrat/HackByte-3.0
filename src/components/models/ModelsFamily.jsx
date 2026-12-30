@@ -210,7 +210,7 @@ function ModelsFamily() {
           <div className="media-stack relative w-full h-full flex items-center justify-center p-4 md:p-12 order-1 md:order-2">
             <img
               className="media-item max-h-[80%] max-w-[80%] object-contain border border-hairline shadow-sm"
-              alt="Flanora-v2 Multi-Model Concepts"
+              alt="Flanora-v2 floor plan concept"
               src={flanoraV2Img}
             />
           </div>
@@ -221,14 +221,14 @@ function ModelsFamily() {
                 <h2 className="font-playfair text-4xl md:text-5xl">Flanora-v2</h2>
               </div>
               <p className="v2-badge font-martel text-sm tracking-widest uppercase mb-6 font-semibold border inline-block px-3 py-1">
-                Multi-Model Generation
+                Spatial layout generation
               </p>
               <div className="text-mask-wrapper mb-8">
                 <p className="intro-ghost font-martel text-lg opacity-20 leading-relaxed max-w-[40ch]" aria-hidden="true">
-                  Introducing divergent exploration. V2 generates multiple conceptual variations from a single prompt, allowing architects to quickly explore different spatial typologies and structural organizations.
+                  Describe room sizes and directions. The v2 research workflow turns your brief into a structured room list and draws a plan you can compare with the original request.
                 </p>
                 <p className="intro-masked font-martel text-lg leading-relaxed max-w-[40ch]">
-                  Introducing divergent exploration. V2 generates multiple conceptual variations from a single prompt, allowing architects to quickly explore different spatial typologies and structural organizations.
+                  Describe room sizes and directions. The v2 research workflow turns your brief into a structured room list and draws a plan you can compare with the original request.
                 </p>
               </div>
               <Link className="link-arrow" to="/models/flanora-v2">

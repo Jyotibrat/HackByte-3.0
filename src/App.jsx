@@ -1,6 +1,6 @@
 import "./App.css";
 import "./App.scss";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import HomePage from "./pages/HomePage";
 import ModelsPage from "./pages/ModelsPage";
@@ -43,6 +43,8 @@ function AnimatedRoutes() {
           <Route path="/models" element={<ModelsPage />} />
           <Route path="/models/flanora-v1" element={<FlanoraV1Page />} />
           <Route path="/models/flanora-v2" element={<DallEPage />} />
+          <Route path="/models/flanora-v2.1" element={<DallEPage preview />} />
+          <Route path="/models/flanora-v3" element={<Navigate to="/models" replace />} />
           <Route path="/team" element={<ContributorsPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
           <Route path="/showcase" element={<ResultsPage />} />

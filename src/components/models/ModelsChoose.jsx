@@ -26,8 +26,8 @@ function ModelsChoose() {
           {/* Row 2 */}
           <Link to="/models/flanora-v2" className="grid grid-cols-2 md:grid-cols-4 gap-4 py-6 border-b border-hairline items-center hover:bg-white transition-colors duration-300 group cursor-pointer">
             <div className="font-playfair text-xl text-charcoal group-hover:pl-2 transition-all">Flanora-v2</div>
-            <div className="font-martel text-sm text-charcoal-light">Multi-Model Generation</div>
-            <div className="font-martel text-sm text-flanora-lime font-semibold tracking-wider uppercase">Available</div>
+            <div className="font-martel text-sm text-charcoal-light">Spatial layout generation</div>
+            <div className="font-martel text-sm text-flanora-lime font-semibold tracking-wider uppercase">Research preview</div>
             <div className="text-right">
               <span className="link-arrow">
                 Explore 

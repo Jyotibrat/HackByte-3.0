@@ -4,7 +4,7 @@
   font-family: 'Open Sans', Helvetica, Arial, sans-serif;
   --chapter-gutter: clamp(20px, 5vw, 96px);
   display: grid;
-  grid-template-rows: auto minmax(500px, 1fr);
+  grid-template-rows: max-content minmax(min-content, 1fr);
   min-height: 100svh;
   padding-top: 116px;
 
@@ -65,13 +65,18 @@ $vertPad: 80px;
   .cont {
     position: relative;
     overflow: hidden;
-    height: 100%;
-    padding: 0 var(--chapter-gutter) $vertPad;
+    display: grid;
+    min-height: 660px;
+    grid-template-rows: 1fr var(--nav-height, 68px);
+    padding: 0 var(--chapter-gutter) 12px;
 
     &__inner {
       position: relative;
-      height: 100%;
-      
+      // Stack chapters in one row so the tallest full-width article sets its height.
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      container-type: inline-size;
+
       &:hover .el__bg:after {
         opacity: 1;
       }
@@ -82,11 +87,10 @@ $vertPad: 80px;
     $elW: math.div(100% - $elMrg * ($numOfEls - 1), $numOfEls);
     $elMrgRel: math.percentage(math.div($elMrg, $elW));
     
-    position: absolute;
-    left: 0;
-    top: 0;
+    position: relative;
+    grid-area: 1 / 1;
+    min-width: 0;
     width: $elW;
-    height: 100%;
     background: transparent;
     transition: transform $moveAT $expandAT, width $expandAT, opacity $moveAT $expandAT, z-index 0s $moveAT + $expandAT;
     will-change: transform, width, opacity;
@@ -113,8 +117,9 @@ $vertPad: 80px;
     }
 
     &__bg {
-      position: relative;
-      width: calc(100vw - 2 * var(--chapter-gutter));
+      position: absolute;
+      inset: 0;
+      width: 100cqw;
       height: 100%;
       transition: transform $moveAT $expandAT;
       will-change: transform;
@@ -197,30 +202,59 @@ $vertPad: 80px;
       }
     }
     
+    .v2-open {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      &:focus-visible { outline: 3px solid #171717; outline-offset: -4px; }
+    }
+
     &__content {
       z-index: -1;
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
+      // Only the clipping card animates. Never reflow text at the collapsed width.
+      position: relative;
+      width: 100cqw;
       height: 100%;
-      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: 4vw;
+      padding: 48px 4vw;
+      background: #f8f7f4;
+      color: #191919;
+      cursor: default;
+      figure { margin: 0; min-width: 0; }
+      figure img { width: 100%; height: clamp(230px, 41svh, 510px); object-fit: contain; }
+      figcaption { margin-top: 14px; text-align: center; font-size: 13px; }
+      @media (max-width: 850px) {
+        grid-template-columns: 1fr;
+        align-content: center;
+        gap: 24px;
+        padding: 52px 6vw 24px;
+        figure img { height: 220px; }
+      }
       opacity: 0;
       pointer-events: none;
-      transition: all 0.1s;
+      transition: opacity 0.1s;
       
       @include elActive {
         z-index: 2;
         opacity: 1;
         pointer-events: auto;
-        transition: all $contentFadeinAT $fullExpandAT;
+        transition: opacity $contentFadeinAT $fullExpandAT;
       }
     }
     
     &__text {
-      text-transform: uppercase;
-      font-size: 40px;
-      color: #1a1a1a;
+      font: 400 clamp(15px, 1.05vw, 18px)/1.6 "Martel Sans", sans-serif;
+      small { letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+      h2 { margin: 14px 0 20px; font: 400 clamp(32px, 3.4vw, 66px)/1.08 "Playfair Display", serif; letter-spacing: -.035em; }
+      p + p { margin-top: 14px; }
+      .v2-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 20px; }
+      a { text-decoration: underline; text-underline-offset: 5px; }
     }
     
     &__close-btn {
@@ -229,8 +263,10 @@ $vertPad: 80px;
       position: absolute;
       right: 10px;
       top: 10px;
-      width: 60px;
-      height: 60px;
+      width: 36px;
+      height: 36px;
+      background: transparent;
+      border: 0;
       opacity: 0;
       pointer-events: none;
       transition: all 0s $closeBtnAT + $closeBtnLineDelay;
@@ -250,9 +286,9 @@ $vertPad: 80px;
         left: 0;
         top: 50%;
         width: 100%;
-        height: 8px;
-        margin-top: -4px;
-        background: #fff;
+        height: 2px;
+        margin-top: -1px;
+        background: #191919;
         opacity: 0;
         transition: opacity 0s;
         
@@ -402,5 +438,3 @@ $vertPad: 80px;
       }
     }
   }
-
-
